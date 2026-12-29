@@ -10,6 +10,7 @@ sources, the scripts that merge them in Postgres, and the resulting data package
 - **321 relevés** (Braun-Blanquet plots) with cover-abundance values for every vascular plant, 9,813 records
 - site data: elevation, aspect, inclination, bedrock, plot size, cover of vegetation, stones and boulders
 - the plant communities the relevés were assigned to
+- **52 photos** of 1999, linked to the relevés they show or may show: [the list](photos/README.md)
 - **1,534 herbarium specimens**, linked to the relevé they were collected in; 59 more places have specimens only
 
 ## Status
@@ -27,6 +28,7 @@ sources, the scripts that merge them in Postgres, and the resulting data package
 | `db/pontaurus_mysql2009-04.sql` | The same as a MySQL dump | the same rows |
 | `db/bgbm-sheets.csv` | Specimens found in the [online herbarium of Berlin](https://herbarium.bgbm.org), December 2026 | 63 specimens, links to 82 images |
 | `db/bgbm-determinations.csv` | Later identifications, read from the images of these sheets | 5 specimens |
+| `photos/` | Scanned colour slides, and two photos from the thesis | 52 photos, with their origin and the relevés matched to them |
 | `publication/PonTaurusDIN_A4scr.pdf` | Döring's diploma thesis, 2001 (German) | vegetation tables 4-1 to 4-4, species list, syntaxa |
 | `publication/PonTaurusDIN_A3scr.pdf` | Its large tables | vegetation tables 4-5 and 4-6 |
 
@@ -87,6 +89,8 @@ thesis prints elsewhere:
   or just 1999, and say so.
 - **Cover code `a`:** the database uses it 127 times, and its meaning is lost. The thesis prints 21 of the 50 in its relevés as `+` and leaves
   out the other 29. In the other relevés these species are published as present, without a cover value (74 records). The code `.` marks an empty cell and is left out.
+- **Photos:** the film and picture numbers of the database are not on the scans. The photos were matched with the relevés in 2026, from the thesis, the
+  site data and the order of the slides. Only 9 relevés have a sure match; [`photos/`](photos/README.md) says how sure each one is, and why.
 - **Habitat:** the database has habitat codes, but the table that explains them is missing from both dumps.
 - **Left out by the thesis:** 101 records of the database are missing in the thesis tables and therefore in the package. They are in the table
   `survey.unpublished`. Specimens collected with them are published, with a remark.
@@ -111,6 +115,7 @@ Five of these sheets carry a later identification. Both are published: the later
 
 - **Data** (`package/`, `review/`, `docs/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Code** (`pontaurus/`, `sql/`, `tests/`): [Apache 2.0](LICENSE)
+- **Photos** (`photos/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the two from the thesis are in the public domain, like the thesis
 - **Images** of herbarium sheets are only linked. They belong to the Botanic Garden and Botanical Museum Berlin, which states CC BY-NC-SA 4.0
   in its image manifests and CC BY-SA 3.0 on GBIF
 - **Table schemas** (`schemas/`): from [tdwg/dwc](https://github.com/tdwg/dwc), CC BY 4.0

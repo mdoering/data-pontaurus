@@ -96,6 +96,35 @@ CREATE TABLE determination (           -- later identifications on these sheets,
   remarks       text
 );
 
+CREATE TABLE photo (                   -- photos of the relevés, from photos/photos.csv
+  photo            text PRIMARY KEY,
+  file             text NOT NULL UNIQUE,
+  source           text NOT NULL,
+  original_file    text,
+  album            text,               -- slide box, as an album of the photo library
+  place_in_library text,               -- place and date in the library are estimates made when scanning
+  date_in_library  text,
+  taken            text NOT NULL,      -- the day only where the match is sure
+  photographer     text,
+  license          text NOT NULL,
+  width            int NOT NULL,
+  height           int NOT NULL,
+  sha256           text NOT NULL,
+  thesis_photo     text,
+  thesis_page      text,
+  thesis_caption   text
+);
+
+CREATE TABLE photo_plot (              -- which relevé a photo shows, from photos/plots.csv
+  photo     text REFERENCES photo,
+  plot      text REFERENCES event (number),
+  certainty text NOT NULL CHECK (certainty IN ('high', 'medium', 'low')),
+  film      text,                      -- picture numbers of the relevé in the project database
+  picture   text,
+  evidence  text NOT NULL,
+  PRIMARY KEY (photo, plot)
+);
+
 CREATE TABLE unpublished (             -- source records left out, and why
   source text NOT NULL, id text NOT NULL, plot text, value text, reason text NOT NULL,
   PRIMARY KEY (source, id)

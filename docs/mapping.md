@@ -12,6 +12,7 @@ The mapping itself is [`sql/04_dwcdp.sql`](../sql/04_dwcdp.sql), one view per ta
 | `material` | a herbarium specimen | `specimen` |
 | `material-identifier` | the address of a specimen in the online herbarium of Berlin | `db/bgbm-sheets.csv` |
 | `media`, `material-media` | an image of a herbarium sheet, linked and not copied | `db/bgbm-sheets.csv` |
+| `media`, `event-media` | a photo of 1999, and the relevés it shows or may show | `photos/photos.csv`, `photos/plots.csv` |
 | `identification` | a name for an occurrence or specimen | `taxon`; vegetation tables, Appendix A |
 | `identification-taxon` | the taxon behind a "cf.", "aff." or "or" | `taxon` |
 | `identification-agent-role` | who checked the identification of a specimen: Scholz the grasses, Parolly the others | `specimen.confirmed_by` |
@@ -30,6 +31,9 @@ The mapping itself is [`sql/04_dwcdp.sql`](../sql/04_dwcdp.sql), one view per ta
   of these specimens only if its label says "Herbarium Markus Döring" and number, name and date agree. That is so for 63. Three more (35, 342, 1058) agree in
   number and name but have no image to check, and are not linked. The barcode is in `otherCatalogNumbers`. `berlin_name` in the list is the name
   Berlin uses; it is not in the package.
+- **Photos:** `event-media` has no field for doubt, so uncertain links look like sure ones there. The title of the photo in `media` says it instead ("Relevé M81",
+  "Probably relevé M82, possibly relevé M80"), and `comments` has the certainty for each relevé with the reasons. `createDate` is the day of the relevé only
+  for sure matches, otherwise 1999. Captions from the thesis are in `caption`, in German.
 - **Several names:** one identification per occurrence is accepted. The other names in the sources, and the determination of a specimen where it
   differs, are identifications with `isAcceptedIdentification` = `false`.
 - **Later identifications** on the sheets in Berlin are further identifications of the same specimen, with their own `identifiedBy` and

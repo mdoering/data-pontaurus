@@ -124,13 +124,39 @@ FROM specimen JOIN survey.occurrence o USING (occurrence_id) LEFT JOIN sheet USI
 CREATE VIEW material_identifier AS
 SELECT 'SP-' || field_number AS "materialEntity_fk", url AS identifier, 'CETAF stable identifier' AS "identifierType" FROM sheet;
 
+-- How sure a photo is matched with a relevé has no field of its own, so it is in the title and in the comments.
+CREATE VIEW photo_match AS
+WITH level AS (
+  SELECT photo, certainty, array_position(ARRAY['high', 'medium', 'low'], certainty) AS n,
+    string_agg(plot, ', ' ORDER BY left(plot, 1), substring(plot FROM 2)::int) AS plots, count(*) AS many
+  FROM photo_plot GROUP BY photo, certainty),
+named AS (
+  SELECT photo, n, CASE certainty WHEN 'high' THEN 'relevé' WHEN 'medium' THEN 'probably relevé' ELSE 'possibly relevé' END
+    || CASE WHEN many > 1 THEN 's ' ELSE ' ' END || plots AS label FROM level),
+reason AS (SELECT DISTINCT photo, evidence FROM photo_plot)
+SELECT photo, (SELECT upper(left(l, 1)) || substring(l FROM 2) FROM (SELECT string_agg(label, ', ' ORDER BY n) AS l FROM named WHERE named.photo = p.photo) t) AS title,
+  'Certainty of the match: ' || (SELECT string_agg(plot || ' ' || certainty, ', ' ORDER BY array_position(ARRAY['high', 'medium', 'low'], certainty), left(plot, 1), substring(plot FROM 2)::int)
+    FROM photo_plot x WHERE x.photo = p.photo) || '. ' || (SELECT string_agg(evidence, ' ' ORDER BY evidence) FROM reason WHERE reason.photo = p.photo) AS comments
+FROM photo p;
+
 CREATE VIEW media AS
 SELECT 'IMG-' || replace(barcode, ' ', '') || '-' || n AS media_pk, image AS "mediaID", 'StillImage' AS "mediaType",
   'Herbarium sheet ' || barcode || CASE WHEN cardinality(images) > 1 THEN ', image ' || n || ' of ' || cardinality(images) ELSE '' END AS title,
-  image AS "accessURI", 'image/jpeg' AS format, url AS "furtherInformationURL",
+  NULL AS caption, NULL AS "createDate", NULL AS "resourceCreationTechnique",
+  image AS "accessURI", 'image/jpeg' AS format, NULL::int AS "pixelXDimension", NULL::int AS "pixelYDimension", NULL AS "hashFunction", NULL AS "hashValue", url AS "furtherInformationURL",
   'Botanic Garden and Botanical Museum Berlin' AS owner, 'https://creativecommons.org/licenses/by-nc-sa/4.0/' AS license,
   'The Botanic Garden and Botanical Museum Berlin states CC BY-NC-SA 4.0 in its image manifests and CC BY-SA 3.0 on GBIF. The stricter licence is given here.' AS comments
-FROM sheet, unnest(images) WITH ORDINALITY i(image, n);
+FROM sheet, unnest(images) WITH ORDINALITY i(image, n)
+UNION ALL
+SELECT 'PHOTO-' || photo, address, 'StillImage', m.title,
+  CASE WHEN thesis_photo = 'cover' THEN 'Cover photo of the thesis: ' ELSE 'Photo ' || thesis_photo || ' of the thesis: ' END || thesis_caption, taken,
+  CASE WHEN original_file IS NULL THEN 'Taken from the PDF of the thesis' ELSE 'Colour slide, scanned and reduced to 2,000 pixels' END,
+  address, 'image/jpeg', width, height, 'SHA-256', sha256, 'https://github.com/mdoering/data-pontaurus/tree/main/photos',
+  'Markus Döring', license, m.comments
+FROM photo JOIN photo_match m USING (photo), LATERAL (SELECT 'https://raw.githubusercontent.com/mdoering/data-pontaurus/main/photos/' || file AS address) a;
+
+CREATE VIEW event_media AS
+SELECT 'PHOTO-' || photo AS media_fk, event_id AS event_fk FROM photo_plot JOIN survey.event ON number = plot;
 
 CREATE VIEW material_media AS
 SELECT m.media_pk AS media_fk, 'SP-' || field_number AS "materialEntity_fk" FROM sheet JOIN dwcdp.media m ON m."furtherInformationURL" = sheet.url;

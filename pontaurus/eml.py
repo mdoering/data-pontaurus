@@ -11,7 +11,8 @@ METADATA = {
         "made in summer 1999 by Markus Döring, Darko Tolimir and Gerald Parolly. The dataset holds {releves} Braun-Blanquet relevés with {records} species records and "
         "their cover-abundance values, the site data of the plots, the plant communities they were assigned to, and {specimens} herbarium specimens, "
         "linked to the relevé they were collected in. {places} further places have specimens only. {sheets} specimens link to images of their sheets in "
-        "the herbarium of the Botanic Garden and Botanical Museum Berlin; these images have their own licence.",
+        "the herbarium of the Botanic Garden and Botanical Museum Berlin; these images have their own licence. {photos} photos of 1999 are linked to the relevés they "
+        "show or may show; each says how sure the match is.",
         "The data were merged in 2026 from the project database and from the vegetation tables of Döring's diploma thesis (2001). Where the two differ, the "
         "record says so. This version replaces an earlier one that had the specimens only.",
         "Known limits: coordinates mark the mountain area and not the plot; {undated} relevés have no exact date; bryophytes and lichens were not recorded.",
@@ -41,6 +42,7 @@ def document(con):
     count["records"], = one("SELECT count(*) FROM survey.occurrence WHERE source <> 'specimen'")
     count["specimens"], = one("SELECT count(*) FROM survey.specimen")
     count["sheets"], = one("SELECT count(*) FROM survey.sheet")
+    count["photos"], = one("SELECT count(*) FROM survey.photo")
     METADATA["abstract"] = [a.format(**{k: f"{v:,}" for k, v in count.items()}) for a in METADATA["abstract"]]
     west, east, north, south, first, last = one("SELECT min(lon), max(lon), max(lat), min(lat), min(date_start), max(date_end) FROM survey.event")
     para = lambda ps: "".join(f"<para>{escape(p)}</para>" for p in ps)

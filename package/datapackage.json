@@ -4,7 +4,7 @@
   "id": "https://doi.org/10.15468/igasai",
   "title": "PonTaurus 1999: vegetation relevés and herbarium specimens from the high mountains of the Taurus, Türkiye",
   "version": "2.0",
-  "description": "Vegetation survey of dwarf-shrub, grassland and thorn-cushion communities in the subalpine and alpine belts of the Taurus Mountains in southern Türkiye, made in summer 1999 by Markus Döring, Darko Tolimir and Gerald Parolly. The dataset holds 321 Braun-Blanquet relevés with 9,813 species records and their cover-abundance values, the site data of the plots, the plant communities they were assigned to, and 1,534 herbarium specimens, linked to the relevé they were collected in. 59 further places have specimens only. 63 specimens link to images of their sheets in the herbarium of the Botanic Garden and Botanical Museum Berlin; these images have their own licence.\n\nThe data were merged in 2026 from the project database and from the vegetation tables of Döring's diploma thesis (2001). Where the two differ, the record says so. This version replaces an earlier one that had the specimens only.\n\nKnown limits: coordinates mark the mountain area and not the plot; 115 relevés have no exact date; bryophytes and lichens were not recorded.",
+  "description": "Vegetation survey of dwarf-shrub, grassland and thorn-cushion communities in the subalpine and alpine belts of the Taurus Mountains in southern Türkiye, made in summer 1999 by Markus Döring, Darko Tolimir and Gerald Parolly. The dataset holds 321 Braun-Blanquet relevés with 9,813 species records and their cover-abundance values, the site data of the plots, the plant communities they were assigned to, and 1,534 herbarium specimens, linked to the relevé they were collected in. 59 further places have specimens only. 63 specimens link to images of their sheets in the herbarium of the Botanic Garden and Botanical Museum Berlin; these images have their own licence. 52 photos of 1999 are linked to the relevés they show or may show; each says how sure the match is.\n\nThe data were merged in 2026 from the project database and from the vegetation tables of Döring's diploma thesis (2001). Where the two differ, the record says so. This version replaces an earlier one that had the specimens only.\n\nKnown limits: coordinates mark the mountain area and not the plot; 115 relevés have no exact date; bryophytes and lichens were not recorded.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -38,7 +38,7 @@
     "Survey",
     "Specimen"
   ],
-  "created": "2026-12-29T15:47:57+00:00",
+  "created": "2026-12-29T17:03:40+00:00",
   "resources": [
     {
       "name": "event",
@@ -1437,6 +1437,39 @@
             "dcterms:isVersionOf": "http://purl.org/dc/terms/title"
           },
           {
+            "name": "caption",
+            "title": "Caption",
+            "description": "Free-form text to be displayed together with (rather than instead of) a resource that is suitable for captions (especially images).",
+            "notes": "If both description and caption are present in the metadata, a description is typically displayed instead of the resource, a caption together with the resource. Thus, in HTML it would be appropriate to use ac:caption values in figcaption elements. Often only one of description or caption is present; choose the term most appropriate for your metadata.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "ac",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/ac/terms/caption"
+          },
+          {
+            "name": "createDate",
+            "title": "Original Date and Time",
+            "description": "The date and time the resource was created. For a digital file, this need not match a file-system creation time. For a freshly created resource, it should be close to that time, modulo the time taken to write the file. Later file transfer, copying, and so on, can make the file-system time arbitrarily different.",
+            "notes": "The date of the creation of the original resource from which the digital media was derived or created. The date and time MUST comply with the World Wide Web Consortium (W3C) datetime practice, https://www.w3.org/TR/NOTE-datetime, which requires that date and time representation correspond to ISO 8601:1998, but with year fields always comprising 4 digits. This makes datetime records compliant with 8601:2004, https://www.iso.org/standard/40874.html. AC datetime values MAY also follow 8601:2004 for ranges by separating two ISO 8601 datetime fields by a solidus (\"forward slash\", '/'). When applied to a media resource with temporal extent such as audio or video, this property indicates the startTime of the recording. What constitutes \"original\" is determined by the metadata author. Example: Digitization of a photographic slide of a map would normally give the date at which the map was created; however a photographic work of art including the same map as its content may give the date of the original photographic exposure. Imprecise or unknown dates can be represented as ISO dates or ranges. Compare also Date and Time Digitized in the Resource Creation Vocabulary. See also the Wikipedia ISO 8601 entry, https://en.wikipedia.org/wiki/ISO_8601, for further explanation and examples.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "xmp",
+            "dcterms:isVersionOf": "http://ns.adobe.com/xap/1.0/CreateDate"
+          },
+          {
+            "name": "resourceCreationTechnique",
+            "title": "Resource Creation Technique",
+            "description": "Information about technical aspects of the creation and digitization process of the resource. This includes modification steps (\"retouching\") after the initial resource capture.",
+            "notes": "Annotating whether and how a resource has been modified or edited significantly in ways that are not immediately obvious to, or expected by, consumers is of special significance. Examples for images are: Removing a distracting twig from a picture, moving an object to a different surrounding, changing the color in parts of the image, or blurring the background of an image. Modifications that are standard practice and expected or obvious are not necessary to document; examples of such practices include changing resolution, cropping, minor sharpening or overall color correction, and clearly perceptible modifications (e.g., addition of arrows or labels, or the placement of multiple pictures into a table.) If it is only known that significant modifications were made, but no details are known, a general statement like \"Media may have been manipulated to improve appearance\" may be appropriate. See also Subject Preparation Technique. Encoding method or settings, numbers of channels, lighting, frames per second, data rate, interlaced or progressive, multiflash lighting, remote control, automatic interval exposure.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "ac",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/ac/terms/resourceCreationTechnique"
+          },
+          {
             "name": "accessURI",
             "title": "Access URI",
             "description": "A URI that uniquely identifies a service that provides a representation of the underlying resource.",
@@ -1457,6 +1490,56 @@
             "format": "default",
             "namespace": "dc",
             "dcterms:isVersionOf": "http://purl.org/dc/elements/1.1/format"
+          },
+          {
+            "name": "pixelXDimension",
+            "title": "Image Width",
+            "description": "Information specific to compressed data. When a compressed file is recorded, the valid width of the meaningful image shall be recorded in this tag, whether or not there is padding data or a restart marker. This tag shall not exist in an uncompressed file.",
+            "notes": "The width in pixels of the media specified by the access point. Contrary to the definition, in Audiovisual Core, this term MAY be used with uncompressed files. Audiovisual Core uses this term for any image type, including those to which EXIF does not apply and those that are not a compressed file type like JPEG.",
+            "examples": "",
+            "type": "integer",
+            "format": "default",
+            "namespace": "exif",
+            "dcterms:isVersionOf": "http://ns.adobe.com/exif/1.0/PixelXDimension",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pixelYDimension",
+            "title": "Image Height",
+            "description": "Information specific to compressed data. When a compressed file is recorded, the valid height of the meaningful image shall be recorded in this tag, whether or not there is padding data or a restart marker. This tag shall not exist in an uncompressed file.",
+            "notes": "The height in pixels of the media specified by the access point. Contrary to the definition, in Audiovisual Core, this term MAY be used with uncompressed files. Audiovisual Core uses this term for any image type, including those to which EXIF does not apply and those that are not a compressed file type like JPEG.",
+            "examples": "",
+            "type": "integer",
+            "format": "default",
+            "namespace": "exif",
+            "dcterms:isVersionOf": "http://ns.adobe.com/exif/1.0/PixelYDimension",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "hashFunction",
+            "title": "Hash Function",
+            "description": "The cryptographic hash function used to compute the value given in the ac:hashValue.",
+            "notes": "Recommended values include MD5, SHA-1, SHA-224,SHA-256, SHA-384, SHA-512, SHA-512/224 and SHA-512/256",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "ac",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/ac/terms/hashFunction"
+          },
+          {
+            "name": "hashValue",
+            "title": "Hash Value",
+            "description": "The value computed by an ac:hashFunction applied to the media that will be delivered at the access point.",
+            "notes": "Best practice is to also specify the ac:hash Function using one of the standard literals from the Notes there.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "ac",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/ac/terms/hashValue"
           },
           {
             "name": "furtherInformationURL",
@@ -1571,6 +1654,75 @@
             "reference": {
               "resource": "material",
               "fields": "materialEntity_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "event-media",
+      "path": "event-media.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/event-media",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "event-media",
+        "title": "Event Media",
+        "description": "A dwc:Event as content in an ac:Media entity.",
+        "notes": "",
+        "examples": "",
+        "namespace": "",
+        "dcterms:isVersionOf": "http://example.com/term-pending//event-media",
+        "fields": [
+          {
+            "name": "media_fk",
+            "title": "Media (Foreign Key)",
+            "description": "An identifier for an ac:Media resource.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dcterms",
+            "dcterms:isVersionOf": "http://purl.org/dc/terms/identifier",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "event_fk",
+            "title": "Event (Foreign Key)",
+            "description": "An identifier for a dwc:Event.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "media_fk",
+            "predicate": "this media instance",
+            "reference": {
+              "resource": "media",
+              "fields": "media_pk"
+            }
+          },
+          {
+            "fields": "event_fk",
+            "predicate": "about",
+            "reference": {
+              "resource": "event",
+              "fields": "event_pk"
             }
           }
         ]

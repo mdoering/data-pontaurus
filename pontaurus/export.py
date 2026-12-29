@@ -11,7 +11,7 @@ from pontaurus.pdf import ROOT
 
 SCHEMAS = ROOT / "schemas/dwc-dp-1.0"
 ORDER = """event survey survey-target survey-target-descriptor survey-survey-target occurrence material material-identifier
-media material-media identification identification-taxon identification-agent-role event-assertion occurrence-assertion agent protocol bibliographic-resource
+media material-media event-media identification identification-taxon identification-agent-role event-assertion occurrence-assertion agent protocol bibliographic-resource
 event-reference""".split()
 
 

@@ -311,7 +311,21 @@ def sheets():
 
 def determinations():
     """Later identifications on the Berlin sheets, oldest first for each specimen."""
-    with (ROOT / "db/bgbm-determinations.csv").open(encoding="utf-8", newline="") as f:
+    return listed("db/bgbm-determinations.csv")
+
+
+def photos():
+    """The photos of relevés in photos/, with their origin."""
+    return listed("photos/photos.csv")
+
+
+def photo_plots():
+    """Which relevés a photo shows, how sure that is, and why."""
+    return listed("photos/plots.csv")
+
+
+def listed(path):
+    with (ROOT / path).open(encoding="utf-8", newline="") as f:
         return [{k: v or None for k, v in r.items()} for r in csv.DictReader(f)]
 
 
@@ -368,6 +382,8 @@ def build(con):
     insert(con, "compared_specimen", compared)
     insert(con, "sheet", sheets())
     insert(con, "determination", ({k: v for k, v in d.items() if k != "authorship"} | {"position": i} for i, d in enumerate(later, 1)))
+    insert(con, "photo", photos())
+    insert(con, "photo_plot", photo_plots())
     empty = rows(con, """SELECT locality_abrev number, locality FROM legacy.locality
                          WHERE locality_abrev NOT IN (SELECT number FROM survey.event)""")
     records.unpublished += [("locality", r["number"], r["number"], places.repair(r["locality"]), "no species records and no specimens")
@@ -378,7 +394,7 @@ def build(con):
 def main():
     with connect() as con:
         build(con)
-        for t in ("event", "occurrence", "former_name", "specimen", "compared_specimen", "sheet", "determination", "taxon", "unpublished"):
+        for t in ("event", "occurrence", "former_name", "specimen", "compared_specimen", "sheet", "determination", "photo", "photo_plot", "taxon", "unpublished"):
             print(f"survey.{t:18}", con.execute(f"SELECT count(*) FROM survey.{t}").fetchone()[0])
 
 
