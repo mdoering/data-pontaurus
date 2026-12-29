@@ -1,0 +1,65 @@
+# Mapping to DwC-DP 1.0
+
+The mapping itself is [`sql/04_dwcdp.sql`](../sql/04_dwcdp.sql), one view per table. This page explains the choices. It follows the
+[Braun-Blanquet case study](https://github.com/timrobertson100/dwc-dp-survey/tree/main/braun-blanquet).
+
+| Table | One row is | From |
+|---|---|---|
+| `event` | a relevé (`survey`), or another place where specimens were collected (`material collection`) | `locality`, `mountain`, `villayet`; table headers |
+| `survey` | the survey data of a relevé: plot size, what was recorded | `locality.size`; table headers |
+| `survey-target`, `-descriptor`, `survey-survey-target` | the one target: all vascular plants | thesis, chapter 3.1 |
+| `occurrence` | a taxon in a relevé, or a specimen from elsewhere | `observation`; vegetation tables |
+| `material` | a herbarium specimen | `specimen` |
+| `identification` | a name for an occurrence or specimen | `taxon`; vegetation tables, Appendix A |
+| `identification-taxon` | the taxon behind a "cf.", "aff." or "or" | `taxon` |
+| `identification-agent-role` | who checked the identification of a specimen: Scholz, for the grasses | `specimen.confirmed_by` |
+| `event-assertion` | aspect, inclination, cover of vegetation, stones and boulders, bedrock, community, variant | `locality`, `soil`; table headers |
+| `occurrence-assertion` | life form, chorotype and diagnostic value of the species | `taxon`, `lifeform`, `chorotype`; Appendix A |
+| `agent`, `protocol`, `bibliographic-resource`, `event-reference` | people, methods, the thesis and the relevés it prints | thesis, chapter 3 |
+
+## Choices
+
+- **Cover** is in `organismQuantity`, with `organismQuantityType` = `Braun-Blanquet Scale`. The scale is in the protocol `P-RELEVE`.
+- **One occurrence per relevé and taxon.** Records that become the same taxon are merged as in `review/merges.csv`. The values of the
+  database stay in `occurrenceRemarks` where they differ.
+- **Specimens** are evidence only for the occurrence in the relevé they come from. About 1,100 records cite a specimen from another
+  relevé, which was used to name the plant. That is in `identificationRemarks`.
+- **Several names:** one identification per occurrence is accepted. The other names in the sources, and the determination of a specimen where it
+  differs, are identifications with `isAcceptedIdentification` = `false`.
+- **Uncertain names:** `scientificName` holds what is certain, for example the genus for "Allium cf. scorodoprasum". The full text is in
+  `verbatimIdentification`, the qualifier in `taxonFormula`, and the named taxon in `identification-taxon`.
+- **Verifiers:** `specimen.confirmed_by` is filled for every specimen, with Scholz for all grasses and Parolly for all others, even the unidentified ones. Only
+  Scholz is used, as the thesis says he checked all grasses. Left out are 718 and 718x72, noted as not identified by him, and 1322.
+- ***Stylidium pilosum*** is published as "Poaceae", with the printed name in `verbatimIdentification`.
+- **Specimens without a determination** get `scientificName` = `Tracheophyta`.
+- **Life form, chorotype and diagnostic value** are properties of the species. DwC-DP 1.0 has no assertions for taxa, so they are repeated for each
+  occurrence in a relevé.
+- **Communities** keep their German names. Working names from the database that were never published are marked.
+- **Surveyors** are in `event.recordedBy_fk`; there is only one per relevé, so `event-agent-role` is not used.
+
+## Clean-up
+
+- Damaged Turkish letters are repaired (`Þubasý` to `Şubası`); the original text is in `verbatimLocality`.
+- Compass points are in English (`NO` to `NE`, `O` to `E`); the assertion remark has the original.
+- Coordinates in locality texts such as `37°24´67´´` are read as decimal minutes, as "seconds" above 59 occur. Their uncertainty is at least 1 km and
+  covers the point the database has. Points of mountain areas have at least 5 km.
+- 35 genera without a family in the database (*Crocus*, *Agrostis* and others) got one.
+- Poaceae were filed under Cyperales and Magnoliopsida for part of the names; they are now under Poales and Liliopsida.
+
+## Identifiers
+
+| | Form | Example |
+|---|---|---|
+| Event | `PonTaurus:<number>` | `PonTaurus:M90` |
+| Occurrence with a specimen | `urn:catalog:BGBM:Pontaurus:<field number>` | `urn:catalog:BGBM:Pontaurus:218` |
+| Occurrence without | `PonTaurus:<relevé>:<database id>` | `PonTaurus:D1:4603` |
+| Occurrence only in the thesis | `PonTaurus:<relevé>:<name>` | `PonTaurus:G313:kobresia-humilis` |
+
+Today's GBIF records have no `occurrenceID`. They are known by institution, collection and catalogue number, where the catalogue number is
+the field number. `gbif-id-mapping.csv`, written with the package, gives the new occurrence for each. About 100 specimens share an
+occurrence, because two or three specimens of one species come from the same relevé.
+
+## Left out
+
+`survey.unpublished` lists every source record that is not in the package, with the reason: empty cells (70), localities with neither
+records nor specimens (43), and records that the thesis tables do not have (101).
