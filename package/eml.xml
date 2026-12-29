@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0 https://rs.gbif.org/schema/eml-2.2.0/eml.xsd"
+  packageId="https://doi.org/10.15468/igasai/v2.0" system="https://doi.org" xml:lang="en">
+  <dataset>
+    <alternateIdentifier>https://doi.org/10.15468/igasai</alternateIdentifier>
+    <title xml:lang="en">PonTaurus 1999: vegetation relevés and herbarium specimens from the high mountains of the Taurus, Türkiye</title>
+    <creator><individualName><givenName>Markus</givenName><surName>Döring</surName></individualName></creator><creator><individualName><givenName>Darko</givenName><surName>Tolimir</surName></individualName></creator><creator><individualName><givenName>Gerald</givenName><surName>Parolly</surName></individualName></creator>
+    <language>en</language>
+    <abstract><para>Vegetation survey of dwarf-shrub, grassland and thorn-cushion communities in the subalpine and alpine belts of the Taurus Mountains in southern Türkiye, made in summer 1999 by Markus Döring, Darko Tolimir and Gerald Parolly. The dataset holds 321 Braun-Blanquet relevés with 9,813 species records and their cover-abundance values, the site data of the plots, the plant communities they were assigned to, and 1,534 herbarium specimens, linked to the relevé they were collected in. 59 further places have specimens only.</para><para>The data were merged in 2026 from the project database and from the vegetation tables of Döring's diploma thesis (2001). Where the two differ, the record says so. This version replaces an earlier one that had the specimens only.</para><para>Known limits: coordinates mark the mountain area and not the plot; 115 relevés have no exact date; bryophytes and lichens were not recorded.</para></abstract>
+    <keywordSet><keyword>vegetation</keyword><keyword>phytosociology</keyword><keyword>relevé</keyword><keyword>Braun-Blanquet</keyword><keyword>alpine</keyword><keyword>Taurus Mountains</keyword><keyword>Türkiye</keyword><keyword>herbarium</keyword><keyword>Survey</keyword><keyword>Specimen</keyword><keywordThesaurus>n/a</keywordThesaurus></keywordSet>
+    <intellectualRights><para>This work is licensed under a <ulink url="https://creativecommons.org/licenses/by/4.0/legalcode"><citetitle>Creative Commons Attribution (CC-BY) 4.0 License</citetitle></ulink>.</para></intellectualRights>
+    <licensed><licenseName>Creative Commons Attribution 4.0 International</licenseName><url>https://creativecommons.org/licenses/by/4.0/legalcode</url><identifier>CC-BY-4.0</identifier></licensed>
+    <coverage>
+      <geographicCoverage><geographicDescription>High mountains of the western and central Taurus in southern Türkiye, from Sandras Dağ to the Aladağları. A few relevés and specimens are from the Kaçkar mountains in north-eastern Türkiye, the Aegean coast and southern Italy.</geographicDescription>
+        <boundingCoordinates><westBoundingCoordinate>26.8505</westBoundingCoordinate><eastBoundingCoordinate>41.2335</eastBoundingCoordinate><northBoundingCoordinate>40.8516</northBoundingCoordinate><southBoundingCoordinate>36.53333</southBoundingCoordinate></boundingCoordinates>
+      </geographicCoverage>
+      <temporalCoverage><rangeOfDates><beginDate><calendarDate>1999-06-18</calendarDate></beginDate><endDate><calendarDate>1999-08-12</calendarDate></endDate></rangeOfDates></temporalCoverage>
+      <taxonomicCoverage><generalTaxonomicCoverage>Vascular plants</generalTaxonomicCoverage><taxonomicClassification><taxonRankName>phylum</taxonRankName><taxonRankValue>Tracheophyta</taxonRankValue></taxonomicClassification></taxonomicCoverage>
+    </coverage>
+    <contact><individualName><givenName>Markus</givenName><surName>Döring</surName></individualName></contact>
+    <methods><methodStep><description><para>Relevés were made with the Braun-Blanquet method and an extended cover-abundance scale between June and August 1999. The protocol table has the details.</para></description></methodStep><methodStep><description><para>Specimens were identified in Berlin, mainly with the Flora of Turkey. Hildemar Scholz checked the grasses, and Gerald Parolly some other critical taxa; which ones he checked is not recorded.</para></description></methodStep><methodStep><description><para>In 2026 the project database and the printed vegetation tables were merged by plot and taxon. Where they differ, the thesis was followed in most cases. Names not accepted are kept as further identifications.</para></description></methodStep></methods>
+  </dataset>
+  <additionalMetadata><metadata><gbif><citation>Döring M, Tolimir D, Parolly G: PonTaurus 1999: vegetation relevés and herbarium specimens from the high mountains of the Taurus, Türkiye.</citation></gbif></metadata></additionalMetadata>
+</eml:eml>

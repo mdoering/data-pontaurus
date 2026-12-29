@@ -1,0 +1,220 @@
+identification_fk,taxonSortOrder,scientificName,scientificNameAuthorship,taxonRank
+PonTaurus:D1:8932:id,1,Scorzonera cinerea,Boiss.,species
+PonTaurus:D100:1983:id,1,Taraxacum pseudonigricans,Hand.-Mazz.,species
+PonTaurus:D101:2009:id:1,1,Rosa pulverulenta,M.Bieb.,species
+PonTaurus:D101:2019:id,1,Silene montbretiana,Boiss.,species
+PonTaurus:D101:2081:id,1,Sideritis phlomoides,P.H.Davis & Hub.-Mor.,species
+PonTaurus:D102:2010:id:1,1,Rosa pulverulenta,M.Bieb.,species
+PonTaurus:D102:2020:id,1,Silene montbretiana,Boiss.,species
+PonTaurus:D102:2082:id,1,Sideritis phlomoides,P.H.Davis & Hub.-Mor.,species
+PonTaurus:D104:2124:id,1,Silene italica,(L.) Pers.,species
+PonTaurus:D104:2149:id,1,Silene montbretiana,Boiss.,species
+PonTaurus:D106:2261:id:1,1,Cotoneaster nummularia,J.C.Fisch. & C.A.Mey.,species
+PonTaurus:D107:2262:id:1,1,Cotoneaster nummularia,J.C.Fisch. & C.A.Mey.,species
+PonTaurus:D11:9167:id,1,Colchicum sanguicolle,,species
+PonTaurus:D116:2606:id,1,Tripleurospermum callosum,(Boiss. & Heldr.) E. Hossain,species
+PonTaurus:D12:9268:id,1,Paronychia lycica,Chaudhri,species
+PonTaurus:D123:2874:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D125:2875:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D127:3068:id,1,Silene montbretiana,Boiss.,species
+PonTaurus:D13:9269:id,1,Paronychia lycica,Chaudhri,species
+PonTaurus:D130:3109:id,1,Cousinia cataonica,Boiss. & Hausskn.,species
+PonTaurus:D130:3124:id,1,Taraxacum serotinum,(Waldst. & Kit.) Poir.,species
+PonTaurus:D131:3110:id,1,Cousinia cataonica,Boiss. & Hausskn.,species
+PonTaurus:D137:3305:id:1,1,Rosa pulverulenta,M.Bieb.,species
+PonTaurus:D137:3313:id,1,Silene montbretiana,Boiss.,species
+PonTaurus:D137:3316:id,1,Taraxacum serotinum,(Waldst. & Kit.) Poir.,species
+PonTaurus:D138:3438:id:1,1,Stipa holosericea,Trin.,species
+PonTaurus:D139:3439:id:1,1,Stipa holosericea,Trin.,species
+PonTaurus:D14:9316:id,1,Hieracium hoppeanum,Schult.,species
+PonTaurus:D140:3440:id:1,1,Stipa holosericea,Trin.,species
+PonTaurus:D141:3465:id,1,Astragalus microcephalus,Willd.,species
+PonTaurus:D141:3487:id,1,Achillea biebersteinii,Afan.,species
+PonTaurus:D141:3503:id,1,Convolvulus compactus,Boiss.,species
+PonTaurus:D141:3522:id,1,Taraxacum serotinum,(Waldst. & Kit.) Poir.,species
+PonTaurus:D147:3768:id:1,1,Convolvulus compactus,Boiss.,species
+PonTaurus:D15:9362:id,1,Paronychia lycica,Chaudhri,species
+PonTaurus:D15:9368:id,1,Stipa holosericea,Trin.,species
+PonTaurus:D150:3876:id,1,Marrubium globosum,Benth.,species
+PonTaurus:D150:3913:id,1,Cousinia cataonica,Boiss. & Hausskn.,species
+PonTaurus:D151:3921:id,1,Astragalus caucasicus,Pall.,species
+PonTaurus:D151:4113:id,1,Scorzonera sosnowskyi,Lipsch.,species
+PonTaurus:D151:4119:id,1,Marrubium trachyticum,Boiss.,species
+PonTaurus:D152:3922:id,1,Astragalus caucasicus,Pall.,species
+PonTaurus:D153:3923:id,1,Astragalus caucasicus,Pall.,species
+PonTaurus:D153:4120:id,1,Marrubium trachyticum,Boiss.,species
+PonTaurus:D154:3924:id,1,Astragalus caucasicus,Pall.,species
+PonTaurus:D155:3925:id,1,Astragalus caucasicus,Pall.,species
+PonTaurus:D155:4121:id,1,Marrubium trachyticum,Boiss.,species
+PonTaurus:D156:4203:id,1,Swertia perennis,L.,species
+PonTaurus:D156:4208:id,1,Carex caucasica,Steven,species
+PonTaurus:D157:4374:id,1,Onobrychis transcaucasica,Grossh.,species
+PonTaurus:D157:4460:id,1,Marrubium trachyticum,Boiss.,species
+PonTaurus:D159:4375:id,1,Onobrychis transcaucasica,Grossh.,species
+PonTaurus:D16:9369:id,1,Stipa holosericea,Trin.,species
+PonTaurus:D160:4376:id,1,Onobrychis transcaucasica,Grossh.,species
+PonTaurus:D161:4377:id,1,Onobrychis transcaucasica,Grossh.,species
+PonTaurus:D161:4461:id,1,Marrubium trachyticum,Boiss.,species
+PonTaurus:D162:4462:id,1,Marrubium trachyticum,Boiss.,species
+PonTaurus:D163:4511:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D163:4522:id,1,Crepis micrantha,Czer.,species
+PonTaurus:D163:4534:id,1,Hieracium hoppeanum,Schult.,species
+PonTaurus:D163:4539:id,1,Galium incanum,Sm.,species
+PonTaurus:D163:4543:id,1,Astragalus caucasicus,Pall.,species
+PonTaurus:D163:4545:id,1,Festuca valesiaca,Schleicher ex Gaudin,species
+PonTaurus:D17:9317:id,1,Hieracium hoppeanum,Schult.,species
+PonTaurus:D17:9370:id,1,Stipa holosericea,Trin.,species
+PonTaurus:D18:9495:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D19:9496:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D2:8933:id,1,Scorzonera cinerea,Boiss.,species
+PonTaurus:D2:9004:id,1,Colchicum trigynum,(Adam) Stearn,species
+PonTaurus:D20:9497:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D21:9498:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D23:9499:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D24:9500:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D25:9501:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D26:9502:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D27:9503:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D3:8934:id,1,Scorzonera cinerea,Boiss.,species
+PonTaurus:D3:9001:id,1,Stipa hohenackeriana,Trin. & Rupr.,species
+PonTaurus:D32:4582:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D33:4583:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D36:285:id,1,Paronychia lycica,Chaudhri,species
+PonTaurus:D36:291:id,1,Festuca valesiaca,Schleicher ex Gaudin,species
+PonTaurus:D37:286:id,1,Paronychia lycica,Chaudhri,species
+PonTaurus:D38:287:id,1,Paronychia lycica,Chaudhri,species
+PonTaurus:D39:352:id,1,Alkanna areolata var. areolata,,variety
+PonTaurus:D4:8935:id,1,Scorzonera cinerea,Boiss.,species
+PonTaurus:D40:353:id,1,Alkanna areolata var. areolata,,variety
+PonTaurus:D40:473:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D43:354:id,1,Alkanna areolata var. areolata,,variety
+PonTaurus:D44:355:id,1,Alkanna areolata var. areolata,,variety
+PonTaurus:D44:474:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D45:475:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D46:356:id,1,Alkanna areolata var. areolata,,variety
+PonTaurus:D47:357:id,1,Alkanna areolata var. areolata,,variety
+PonTaurus:D48:635:id,1,Stipa holosericea,Trin.,species
+PonTaurus:D53:747:id,1,Festuca valesiaca,Schleicher ex Gaudin,species
+PonTaurus:D54:756:id,1,Rosa pulverulenta,M.Bieb.,species
+PonTaurus:D54:758:id,1,Hieracium hoppeanum,Schult.,species
+PonTaurus:D57:900:id,1,Carduus nutans,L.,species
+PonTaurus:D58:901:id,1,Carduus nutans,L.,species
+PonTaurus:D6:8936:id,1,Scorzonera cinerea,Boiss.,species
+PonTaurus:D63:1097:id,1,Carduus nutans,L.,species
+PonTaurus:D65:1098:id,1,Carduus nutans,L.,species
+PonTaurus:D66:1099:id,1,Carduus nutans,L.,species
+PonTaurus:D73:1260:id,1,Taraxacum bellidiforme,van Soest,species
+PonTaurus:D74:1261:id,1,Taraxacum bellidiforme,van Soest,species
+PonTaurus:D74:1270:id,1,Galium incanum,Sm.,species
+PonTaurus:D75:1262:id,1,Taraxacum bellidiforme,van Soest,species
+PonTaurus:D75:1271:id,1,Galium incanum,Sm.,species
+PonTaurus:D75:1281:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D76:1263:id,1,Taraxacum bellidiforme,van Soest,species
+PonTaurus:D77:1264:id,1,Taraxacum bellidiforme,van Soest,species
+PonTaurus:D77:1290:id,1,Colchicum variegatum,L.,species
+PonTaurus:D79:1318:id,1,Galium incanum,Sm.,species
+PonTaurus:D8:9088:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+PonTaurus:D80:1319:id,1,Galium incanum,Sm.,species
+PonTaurus:D81:1382:id,1,Galium incanum,Sm.,species
+PonTaurus:D82:1383:id,1,Galium incanum,Sm.,species
+PonTaurus:D83:1411:id,1,Rosa pulverulenta,M.Bieb.,species
+PonTaurus:D98:1943:id:1,1,Taraxacum pseudonigricans,Hand.-Mazz.,species
+PonTaurus:D99:1944:id:1,1,Taraxacum pseudonigricans,Hand.-Mazz.,species
+PonTaurus:M10:4818:id,1,Galium incanum,Sm.,species
+PonTaurus:M11:4819:id,1,Galium incanum,Sm.,species
+PonTaurus:M116:7872:id,1,Muscari neglectum,Guss.,species
+PonTaurus:M116:7872:id,2,Muscari armeniacum,,species
+PonTaurus:M116:7872:id,3,Muscari bourgaei,,species
+PonTaurus:M117:7873:id,1,Muscari neglectum,Guss.,species
+PonTaurus:M117:7873:id,2,Muscari armeniacum,,species
+PonTaurus:M117:7873:id,3,Muscari bourgaei,,species
+PonTaurus:M21:5075:id,1,Fritillaria crassifolia,Boiss. & Huet,species
+PonTaurus:M33:5500:id,1,Muscari neglectum,Guss.,species
+PonTaurus:M33:5500:id,2,Muscari armeniacum,,species
+PonTaurus:M33:5500:id,3,Muscari bourgaei,,species
+PonTaurus:M34:5501:id,1,Muscari neglectum,Guss.,species
+PonTaurus:M34:5501:id,2,Muscari armeniacum,,species
+PonTaurus:M34:5501:id,3,Muscari bourgaei,,species
+PonTaurus:M35:5502:id,1,Muscari neglectum,Guss.,species
+PonTaurus:M35:5502:id,2,Muscari armeniacum,,species
+PonTaurus:M35:5502:id,3,Muscari bourgaei,,species
+PonTaurus:M36:5503:id,1,Muscari neglectum,Guss.,species
+PonTaurus:M36:5503:id,2,Muscari armeniacum,,species
+PonTaurus:M36:5503:id,3,Muscari bourgaei,,species
+PonTaurus:M37:5637:id,1,Muscari neglectum,Guss.,species
+PonTaurus:M37:5637:id,2,Muscari armeniacum,,species
+PonTaurus:M37:5637:id,3,Muscari bourgaei,,species
+PonTaurus:M38:5652:id,1,Fritillaria crassifolia,Boiss. & Huet,species
+PonTaurus:M44:5897:id,1,Taraxacum serotinum,(Waldst. & Kit.) Poir.,species
+PonTaurus:M48:5894:id,1,Taraxacum serotinum,(Waldst. & Kit.) Poir.,species
+PonTaurus:M48:5951:id,1,Tragopogon olympicus,Boiss.,species
+PonTaurus:M51:6002:id,1,Taraxacum serotinum,(Waldst. & Kit.) Poir.,species
+PonTaurus:M55:6088:id,1,Tragopogon olympicus,Boiss.,species
+PonTaurus:M55:6099:id,1,Allium scorodoprasum subsp. rotundum,(L.) Stearn,subspecies
+PonTaurus:M58:8788:id,1,Arenaria pamphylica subsp. alpestris,(McNeill) McNeill,subspecies
+PonTaurus:M63:6187:id,1,Carduus nutans,L.,species
+PonTaurus:M76:6557:id,1,Fritillaria crassifolia,Boiss. & Huet,species
+PonTaurus:M76:6597:id,1,Galium incanum,Sm.,species
+PonTaurus:M8:4758:id,1,Corydalis erdelii,Zucc.,species
+PonTaurus:M96:6969:id,1,Muscari neglectum,Guss.,species
+PonTaurus:M96:6969:id,2,Muscari armeniacum,,species
+PonTaurus:M96:6969:id,3,Muscari bourgaei,,species
+SP-1192:id:db,1,Silene caryophylloides subsp. masmenaea,(Boiss.) Coode & Cullen,subspecies
+SP-1412:id:db,1,Silene caryophylloides subsp. masmenaea,(Boiss.) Coode & Cullen,subspecies
+SP-1441:id:db,1,Silene caryophylloides subsp. masmenaea,(Boiss.) Coode & Cullen,subspecies
+SP-1465:id:db,1,Allium scorodoprasum subsp. rotundum,(L.) Stearn,subspecies
+SP-555:id,1,Tragopogon olympicus,Boiss.,species
+urn:catalog:BGBM:Pontaurus:1020:id,1,Sideritis phlomoides,P.H.Davis & Hub.-Mor.,species
+urn:catalog:BGBM:Pontaurus:1049:id,1,Sideritis phlomoides,P.H.Davis & Hub.-Mor.,species
+urn:catalog:BGBM:Pontaurus:1200:id,1,Muscari neglectum,Guss.,species
+urn:catalog:BGBM:Pontaurus:1200:id,2,Muscari armeniacum,,species
+urn:catalog:BGBM:Pontaurus:1200:id,3,Muscari bourgaei,,species
+urn:catalog:BGBM:Pontaurus:1237:id,1,Muscari neglectum,Guss.,species
+urn:catalog:BGBM:Pontaurus:1237:id,2,Muscari armeniacum,,species
+urn:catalog:BGBM:Pontaurus:1237:id,3,Muscari bourgaei,,species
+urn:catalog:BGBM:Pontaurus:134:id,1,Corydalis erdelii,Zucc.,species
+urn:catalog:BGBM:Pontaurus:1453:id,1,Muscari neglectum,Guss.,species
+urn:catalog:BGBM:Pontaurus:1453:id,2,Muscari armeniacum,,species
+urn:catalog:BGBM:Pontaurus:1453:id,3,Muscari bourgaei,,species
+urn:catalog:BGBM:Pontaurus:1465:id:1,1,Allium scorodoprasum subsp. rotundum,(L.) Stearn,subspecies
+urn:catalog:BGBM:Pontaurus:1467:id,1,Muscari neglectum,Guss.,species
+urn:catalog:BGBM:Pontaurus:1467:id,2,Muscari armeniacum,,species
+urn:catalog:BGBM:Pontaurus:1467:id,3,Muscari bourgaei,,species
+urn:catalog:BGBM:Pontaurus:1541:id,1,Galium incanum,Sm.,species
+urn:catalog:BGBM:Pontaurus:172:id,1,Galium incanum,Sm.,species
+urn:catalog:BGBM:Pontaurus:223:id,1,Fritillaria crassifolia,Boiss. & Huet,species
+urn:catalog:BGBM:Pontaurus:228:id,1,Fritillaria crassifolia,Boiss. & Huet,species
+urn:catalog:BGBM:Pontaurus:264x19:id,1,Festuca woronowii,Hack.,species
+urn:catalog:BGBM:Pontaurus:267:id,1,Taraxacum serotinum,(Waldst. & Kit.) Poir.,species
+urn:catalog:BGBM:Pontaurus:277:id,1,Taraxacum serotinum,(Waldst. & Kit.) Poir.,species
+urn:catalog:BGBM:Pontaurus:291:id,1,Galium incanum,Sm.,species
+urn:catalog:BGBM:Pontaurus:299:id,1,Muscari neglectum,Guss.,species
+urn:catalog:BGBM:Pontaurus:299:id,2,Muscari armeniacum,,species
+urn:catalog:BGBM:Pontaurus:299:id,3,Muscari bourgaei,,species
+urn:catalog:BGBM:Pontaurus:301:id,1,Muscari neglectum,Guss.,species
+urn:catalog:BGBM:Pontaurus:301:id,2,Muscari armeniacum,,species
+urn:catalog:BGBM:Pontaurus:301:id,3,Muscari bourgaei,,species
+urn:catalog:BGBM:Pontaurus:36:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+urn:catalog:BGBM:Pontaurus:420:id,1,Muscari neglectum,Guss.,species
+urn:catalog:BGBM:Pontaurus:420:id,2,Muscari armeniacum,,species
+urn:catalog:BGBM:Pontaurus:420:id,3,Muscari bourgaei,,species
+urn:catalog:BGBM:Pontaurus:445:id,1,Fritillaria crassifolia,Boiss. & Huet,species
+urn:catalog:BGBM:Pontaurus:458:id,1,Taraxacum serotinum,(Waldst. & Kit.) Poir.,species
+urn:catalog:BGBM:Pontaurus:480:id,1,Allium scorodoprasum subsp. rotundum,(L.) Stearn,subspecies
+urn:catalog:BGBM:Pontaurus:486:id,1,Tragopogon olympicus,Boiss.,species
+urn:catalog:BGBM:Pontaurus:499:id,1,Taraxacum serotinum,(Waldst. & Kit.) Poir.,species
+urn:catalog:BGBM:Pontaurus:534:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+urn:catalog:BGBM:Pontaurus:546:id,1,Allium scorodoprasum subsp. rotundum,(L.) Stearn,subspecies
+urn:catalog:BGBM:Pontaurus:554:id,1,Tragopogon olympicus,Boiss.,species
+urn:catalog:BGBM:Pontaurus:585b:id,1,Arenaria pamphylica subsp. alpestris,(McNeill) McNeill,subspecies
+urn:catalog:BGBM:Pontaurus:590:id,1,Muscari armeniacum,Leichtlin ex Baker,species
+urn:catalog:BGBM:Pontaurus:718:id,1,Poa diversifolia,(Boiss. & Balansa) Hackel ex Boiss.,species
+urn:catalog:BGBM:Pontaurus:718x72:id,1,Poa diversifolia,(Boiss. & Balansa) Hackel ex Boiss.,species
+urn:catalog:BGBM:Pontaurus:721:id,1,Colchicum variegatum,L.,species
+urn:catalog:BGBM:Pontaurus:764a:id,1,Anthemis cretica subsp. anatolica,(Boiss.) Grierson,subspecies
+urn:catalog:BGBM:Pontaurus:766:id,1,Galium incanum,Sm.,species
+urn:catalog:BGBM:Pontaurus:780:id,1,Fritillaria crassifolia,Boiss. & Huet,species
+urn:catalog:BGBM:Pontaurus:796:id,1,Galium incanum,Sm.,species
+urn:catalog:BGBM:Pontaurus:944:id,1,Muscari neglectum,Guss.,species
+urn:catalog:BGBM:Pontaurus:944:id,2,Muscari armeniacum,,species
+urn:catalog:BGBM:Pontaurus:944:id,3,Muscari bourgaei,,species

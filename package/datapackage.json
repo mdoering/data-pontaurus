@@ -1,0 +1,2438 @@
+{
+  "profile": "https://rs.tdwg.org/dwc-dp/1.0/dwc-dp-profile.json",
+  "name": "pontaurus",
+  "id": "https://doi.org/10.15468/igasai",
+  "title": "PonTaurus 1999: vegetation relevés and herbarium specimens from the high mountains of the Taurus, Türkiye",
+  "version": "2.0",
+  "description": "Vegetation survey of dwarf-shrub, grassland and thorn-cushion communities in the subalpine and alpine belts of the Taurus Mountains in southern Türkiye, made in summer 1999 by Markus Döring, Darko Tolimir and Gerald Parolly. The dataset holds 321 Braun-Blanquet relevés with 9,813 species records and their cover-abundance values, the site data of the plots, the plant communities they were assigned to, and 1,534 herbarium specimens, linked to the relevé they were collected in. 59 further places have specimens only.\n\nThe data were merged in 2026 from the project database and from the vegetation tables of Döring's diploma thesis (2001). Where the two differ, the record says so. This version replaces an earlier one that had the specimens only.\n\nKnown limits: coordinates mark the mountain area and not the plot; 115 relevés have no exact date; bryophytes and lichens were not recorded.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Markus Döring",
+      "role": "author"
+    },
+    {
+      "title": "Darko Tolimir",
+      "role": "author"
+    },
+    {
+      "title": "Gerald Parolly",
+      "role": "author"
+    }
+  ],
+  "keywords": [
+    "vegetation",
+    "phytosociology",
+    "relevé",
+    "Braun-Blanquet",
+    "alpine",
+    "Taurus Mountains",
+    "Türkiye",
+    "herbarium",
+    "Survey",
+    "Specimen"
+  ],
+  "created": "2026-12-29T12:02:17+00:00",
+  "resources": [
+    {
+      "name": "event",
+      "path": "event.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/event",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "event",
+        "title": "Event",
+        "description": "An action, process, or set of circumstances occurring at a dcterms:Location during a period of time.",
+        "notes": "",
+        "examples": "`a material collecting event`; `a bird observation`; `a camera trap image capture`; `an organism occurrence`; `a biotic survey`",
+        "namespace": "dwc",
+        "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/Event",
+        "fields": [
+          {
+            "name": "event_pk",
+            "title": "Event (Primary Key)",
+            "description": "A unique identifier for a dwc:Event.",
+            "notes": "The value in this field MAY be changed in aggregation to guarantee uniqueness.",
+            "examples": "`INBO:VIS:Ev:00009375`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventID",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "eventID",
+            "title": "Event ID",
+            "description": "An identifier for a dwc:Event.",
+            "notes": "The value in this field MUST be preserved in aggregation. Recommended best practice is to use a globally unique identifier.",
+            "examples": "`INBO:VIS:Ev:00009375`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventID"
+          },
+          {
+            "name": "eventProtocol_fk",
+            "title": "Event Protocol (Foreign Key)",
+            "description": "An identifier for a dwc:Protocol used during a dwc:Event.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/protocolID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "preferredEventName",
+            "title": "Preferred Event Name",
+            "description": "The name of a dwc:Event preferred in searches and results.",
+            "notes": "",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dcterms",
+            "dcterms:isVersionOf": "http://purl.org/dc/terms/title"
+          },
+          {
+            "name": "eventCategory",
+            "title": "Event Category",
+            "description": "A broad category that best matches the nature of a dwc:Event.",
+            "notes": "Recommended best practice is to use a limited, tightly controlled vocabulary.",
+            "examples": "`material collection`; `nucleotide analysis`; `occurrence`; `organism interaction`; `survey`; `context`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventCategory",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "eventType",
+            "title": "Event Type",
+            "description": "A narrow category that best matches the nature of a dwc:Event.",
+            "notes": "Recommended best practice is to use a controlled vocabulary. This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`BioBlitz`; `camera trap deployment`; `expedition`; `project`; `site visit`; `trawl`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventType"
+          },
+          {
+            "name": "datasetName",
+            "title": "Dataset Name",
+            "description": "A name of a source dataset.",
+            "notes": "",
+            "examples": "`Grinnell Resurvey Mammals`; `Lacey Ctenomys Recaptures`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/datasetName"
+          },
+          {
+            "name": "fieldNumber",
+            "title": "Field Number",
+            "description": "An identifier given to a dwc:Event in the field.",
+            "notes": "Often serves as a link between field notes and a dwc:Event. This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`RV Sol 87-03-08`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/fieldNumber"
+          },
+          {
+            "name": "recordedBy_fk",
+            "title": "Recorded By (Foreign Key)",
+            "description": "An identifier for a dcterms:Agent responsible for recording a dwc:Event.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/version/recordedByID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "eventDate",
+            "title": "Event Date",
+            "description": "A date-time or time interval during which a dwc:Event occurred.",
+            "notes": "Recommended best practice is to use a date that conforms to ISO 8601-1:2019. Not suitable for a time in a geological context.",
+            "examples": "`1963-03-08T14:07-06:00` (8 Mar 1963 at or after 2:07pm and before 2:08pm in the time zone six hours earlier than UTC); `2009-02-20T08:40Z` (20 February 2009 at or after 8:40am and before 8:41 UTC); `2018-08-29T15:19` (29 August 2018 at or after 3:19pm and before 3:20pm local time); `1809-02-12` (within the day 12 February 1809); `1906-06` (in the month of June 1906); `1971` (in the year 1971); `2007-03-01T13:00:00Z/2008-05-11T15:30:00Z` (some time within the interval beginning 1 March 2007 at 1pm UTC and before 11 May 2008 at 3:30pm UTC); `1900/1909` (some time within the interval between the beginning of the year 1900 and before the year 1909); `2007-11-13/15` (some time in the interval between the beginning of 13 November 2007 and before 15 November 2007)",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventDate"
+          },
+          {
+            "name": "verbatimLocality",
+            "title": "Verbatim Locality",
+            "description": "An original textual description of a dcterms:Location.",
+            "notes": "",
+            "examples": "`25 km NNE Bariloche por R. Nac. 237`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/verbatimLocality"
+          },
+          {
+            "name": "verbatimElevation",
+            "title": "Verbatim Elevation",
+            "description": "An original description of the elevation of a dcterms:Location.",
+            "notes": "",
+            "examples": "`100-200 m`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/verbatimElevation"
+          },
+          {
+            "name": "verbatimCoordinates",
+            "title": "Verbatim Coordinates",
+            "description": "Verbatim original spatial coordinates of a dcterms:Location.",
+            "notes": "The coordinate ellipsoid, geodeticDatum, or full Spatial Reference System (SRS) for these coordinates should be stored in dwc:verbatimSRS and the coordinate system should be stored in dwc:verbatimCoordinateSystem.",
+            "examples": "`41 05 54S 121 05 34W`; `17T 630000 4833400`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/verbatimCoordinates"
+          },
+          {
+            "name": "isVegetationCoverReported",
+            "title": "Is Vegetation Cover Reported",
+            "description": "A vegetation cover metric was reported.",
+            "notes": "Typically values or descriptions of vegetation cover would be captured under the term eco:verbatimSiteDescriptions. Recommended best practice is to follow the TDWG Boolean Controlled Vocabulary http://rs.tdwg.org/tag/doc/boolean/.",
+            "examples": "`true`; `false`",
+            "type": "boolean",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/isVegetationCoverReported"
+          },
+          {
+            "name": "eventReferences",
+            "title": "Event References",
+            "description": "A list (concatenated and separated) of dcterms:BibliographicResources associated with a dwc:Event.",
+            "notes": "Recommended best practice is to separate the values in a list with space vertical bar space ( | ). Note that the intended usage of the term dcterms:references in Darwin Core is to point to the definitive source representation of the resource, if one is available. Note also that the intended usage of dcterms:bibliographicCitation in Darwin Core is to provide the preferred way to cite the resource itself.",
+            "examples": "`http://www.sciencemag.org/cgi/content/abstract/322/5899/261`; `Christopher J. Conroy, Jennifer L. Neuwald. 2008. Phylogeographic study of the California vole, Microtus californicus Journal of Mammalogy, 89(3):755-767.`; `Steven R. Hoofer and Ronald A. Van Den Bussche. 2001. Phylogenetic Relationships of Plecotine Bats and Allies Based on Mitochondrial Ribosomal Sequences. Journal of Mammalogy 82(1):131-137. | Walker, Faith M., Jeffrey T. Foster, Kevin P. Drees, Carol L. Chambers. 2014. Spotted bat (Euderma maculatum) microsatellite discovery using illumina sequencing. Conservation Genetics Resources.`; `https://doi.org/10.3897/BDJ.14.e177525`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/associatedReferences"
+          },
+          {
+            "name": "eventRemarks",
+            "title": "Event Remarks",
+            "description": "Comments or notes about the dwc:Event.",
+            "notes": "",
+            "examples": "`After the recent rains the river is nearly at flood stage.`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventRemarks"
+          },
+          {
+            "name": "continent",
+            "title": "Continent",
+            "description": "The name of the continent in which the dcterms:Location occurs.",
+            "notes": "Recommended best practice is to use a controlled vocabulary such as the Getty Thesaurus of Geographic Names. Recommended best practice is to leave this field blank if the dcterms:Location spans multiple entities at this administrative level or if the dcterms:Location might be in one or another of multiple possible entities at this level. Multiplicity and uncertainty of the geographic entity can be captured either in the term dwc:higherGeography or in the term dwc:locality, or both.",
+            "examples": "`Africa`; `Antarctica`; `Asia`; `Europe`; `North America`; `Oceania`; `South America`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/continent"
+          },
+          {
+            "name": "country",
+            "title": "Country",
+            "description": "The name of the country or major administrative unit in which the dcterms:Location occurs.",
+            "notes": "Recommended best practice is to use a controlled vocabulary such as the Getty Thesaurus of Geographic Names. Recommended best practice is to leave this field blank if the dcterms:Location spans multiple entities at this administrative level or if the dcterms:Location might be in one or another of multiple possible entities at this level. Multiplicity and uncertainty of the geographic entity can be captured either in the term dwc:higherGeography or in the term dwc:locality, or both.",
+            "examples": "`Denmark`; `Colombia`; `España`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/country"
+          },
+          {
+            "name": "countryCode",
+            "title": "Country Code",
+            "description": "The standard code for the country in which the dcterms:Location occurs.",
+            "notes": "Recommended best practice is to use an ISO 3166-1-alpha-2 country code, or 'ZZ' (for an unknown location or a location unassignable to a single country code), or 'XZ' (for the high seas beyond national jurisdictions). Multiplicity and uncertainty of the geographic entity can be captured either in the term dwc:higherGeography or in the term dwc:locality, or both.",
+            "examples": "`AR`; `SV`; `XZ`; `ZZ`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/countryCode"
+          },
+          {
+            "name": "stateProvince",
+            "title": "First Order Division",
+            "description": "The name of the next smaller administrative region than country (state, province, canton, department, region, etc.) in which the dcterms:Location occurs.",
+            "notes": "Recommended best practice is to use a controlled vocabulary such as the Getty Thesaurus of Geographic Names. Recommended best practice is to leave this field blank if the dcterms:Location spans multiple entities at this administrative level or if the dcterms:Location might be in one or another of multiple possible entities at this level. Multiplicity and uncertainty of the geographic entity can be captured either in the term dwc:higherGeography or in the term dwc:locality, or both.",
+            "examples": "`Montana`; `Minas Gerais`; `Córdoba`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/stateProvince"
+          },
+          {
+            "name": "locality",
+            "title": "Locality",
+            "description": "The specific description of the place.",
+            "notes": "Less specific geographic information can be provided in other geographic terms (dwc:higherGeography, dwc:continent, dwc:country, dwc:stateProvince, dwc:county, dwc:municipality, dwc:waterBody, dwc:island, dwc:islandGroup). This term may contain information modified from the original to correct perceived errors or standardize the description.",
+            "examples": "`Bariloche, 25 km NNE via Ruta Nacional 40 (=Ruta 237)`; `Queets Rainforest, Olympic National Park`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/locality"
+          },
+          {
+            "name": "namedPlace",
+            "title": "Named Place",
+            "description": "The full, unabbreviated name of a geographic location not otherwise categorized by a dcterms:Location property that is naturally occurring or anthropogenic in origin within a historical, administrative, or cultural context in which a dcterms:Location occurs.",
+            "notes": "Recommended best practice is to leave this field blank if the dcterms:Location spans multiple entities or may be in multiple possible entities that meet the term definition.  For named places represented as URIs or global unique identifiers, please use dwc:locationID.",
+            "examples": "`11th Level, Bergwerksglücker Lode, Wiemannsbucht Mine`; `Craigleith Quarry`; `Red Cloud Mine`; `NEON Niwot Ridge Mountain Research Station (NIWO)`; `Hagerman Fossil Beds`; `Mauna Kea`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/namedPlace"
+          },
+          {
+            "name": "minimumElevationInMeters",
+            "title": "Minimum Elevation In Meters",
+            "description": "The least elevation within a range of elevations, measured relative to the vertical reference surface indicated by the value of dwc:verticalDatum.",
+            "notes": "See https://docs.gbif.org/georeferencing-best-practices/1.0/en/#img-depth-elevation-distance-above-surface.",
+            "examples": "`-100`; `802`",
+            "type": "number",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/minimumElevationInMeters"
+          },
+          {
+            "name": "maximumElevationInMeters",
+            "title": "Maximum Elevation In Meters",
+            "description": "The greatest elevation within a range of elevations, measured relative to the vertical reference surface indicated by the value of dwc:verticalDatum.",
+            "notes": "See https://docs.gbif.org/georeferencing-best-practices/1.0/en/#img-depth-elevation-distance-above-surface.",
+            "examples": "`-205`; `1236`",
+            "type": "number",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/maximumElevationInMeters"
+          },
+          {
+            "name": "decimalLatitude",
+            "title": "Decimal Latitude",
+            "description": "A geographic latitude (in decimal degrees, using the spatial reference system given in dwc:geodeticDatum) of a dcterms:Location.",
+            "notes": "Positive values are north of the Equator, negative values are south of it. Valid values lie between -90 and 90, inclusive.",
+            "examples": "`-41.0983423`",
+            "type": "number",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/decimalLatitude",
+            "constraints": {
+              "minimum": -90,
+              "maximum": 90
+            }
+          },
+          {
+            "name": "decimalLongitude",
+            "title": "Decimal Longitude",
+            "description": "A geographic longitude (in decimal degrees, using the spatial reference system given in dwc:geodeticDatum) of a dcterms:Location.",
+            "notes": "Positive values are east of the Greenwich Meridian, negative values are west of it. Valid values lie between -180 and 180, inclusive.",
+            "examples": "`-121.1761111`",
+            "type": "number",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/decimalLongitude",
+            "constraints": {
+              "minimum": -180,
+              "maximum": 180
+            }
+          },
+          {
+            "name": "coordinateUncertaintyInMeters",
+            "title": "Coordinate Uncertainty In Meters",
+            "description": "A horizontal distance (in meters) from a given dwc:decimalLatitude and dwc:decimalLongitude describing the smallest circle containing the whole of the dcterms:Location. Zero is not a valid value for this term.",
+            "notes": "Leave the value empty if the uncertainty is unknown, cannot be estimated, or is not applicable (because there are no coordinates).",
+            "examples": "`30` (reasonable lower limit on or after 2000-05-01 of a GPS reading under good conditions if the actual precision was not recorded at the time); `100` (reasonable lower limit before 2000-05-01 of a GPS reading under good conditions if the actual precision was not recorded at the time); `71` (uncertainty for a UTM coordinate having 100 meter precision and a known spatial reference system)",
+            "type": "number",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/coordinateUncertaintyInMeters",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 20037509
+            }
+          },
+          {
+            "name": "georeferenceRemarks",
+            "title": "Georeference Remarks",
+            "description": "Comments or notes about the spatial description determination, explaining assumptions made in addition or opposition to the those formalized in the method referred to in dwc:georeferenceProtocol.",
+            "notes": "",
+            "examples": "`Assumed distance by road (Hwy. 101)`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/georeferenceRemarks"
+          }
+        ],
+        "primaryKey": "event_pk",
+        "weakPrimaryKey": "eventID",
+        "foreignKeys": [
+          {
+            "fields": "eventProtocol_fk",
+            "predicate": "followed",
+            "reference": {
+              "resource": "protocol",
+              "fields": "protocol_pk"
+            }
+          },
+          {
+            "fields": "recordedBy_fk",
+            "predicate": "recorded by",
+            "reference": {
+              "resource": "agent",
+              "fields": "agent_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "survey",
+      "path": "survey.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/survey",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "survey",
+        "title": "Survey",
+        "description": "A dwc:Event intentionally designed to characterize a defined biotic target or domain in such a way that the resulting dwc:Occurrences can be interpreted collectively to support ecological and monitoring inference (such as detectability, abundance, species co-occurence, spatial distribution, or temporal trends), rather than merely documenting individual observations or gathered material.",
+        "notes": "Many terms from the Humboldt Extension for Ecological Inventories (eco: namespace) are organized in this class, particularly those that help describe and document the sampling process.",
+        "examples": "`a botanical survey of a protected area to assess native and invasive plant species`; `a wetland vegetation mapping`; `a camera trap deployment in a rainforest to monitor large mammals`; `a frog call survey in wetlands across breeding seasons`; `a coverboard survey for reptiles in forested environments`; `a pollinator survey in an agricultural landscape`; `a macroinvertebrate sampling in a freshwater stream to assess water quality`; `a habitat- or ecosystem-level survey (e.g., coral reef health assessment, forest biodiversity assessment)`; `an environmental impact assessment (e.g., pre-construction biological baseline survey for a wind farm project)`",
+        "namespace": "eco",
+        "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/Survey",
+        "fields": [
+          {
+            "name": "survey_pk",
+            "title": "Survey (Primary Key)",
+            "description": "A unique identifier for an eco:Survey.",
+            "notes": "The value in this field MAY be changed in aggregation to guarantee uniqueness.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/surveyID",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "surveyID",
+            "title": "Survey ID",
+            "description": "An identifier for an eco:Survey.",
+            "notes": "The value in this field MUST be preserved in aggregation. Recommended best practice is to use a globally unique identifier.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/surveyID"
+          },
+          {
+            "name": "event_fk",
+            "title": "Event (Foreign Key)",
+            "description": "An identifier for a dwc:Event.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "surveySiteType",
+            "title": "Survey Site Type",
+            "description": "A spatial category of a sampling location for an eco:Survey.",
+            "notes": "Recommended best practice is to use a controlled vocabulary. This term has an equivalent in the ecoiri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`horizontalTransect`; `verticalTransect`; `arealPlot`; `observationPoint`",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/siteSurveyType"
+          },
+          {
+            "name": "siteCount",
+            "title": "Site Count",
+            "description": "Total number of individual sites surveyed during an eco:Survey.",
+            "notes": "Site refers to the dcterms:Location at which observations are made or samples/measurements are taken. The site can be at any level of hierarchy.",
+            "examples": "`1`; `15`",
+            "type": "integer",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/siteCount",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "totalAreaSampledUnit",
+            "title": "Total Area Sampled Unit",
+            "description": "Units associated with a value in eco:totalAreaSampledValue.",
+            "notes": "Recommended best practice is to use a controlled vocabulary. For units containing exponents, use characters from the Unicode Latin-1 Supplement character set (hex 00B2 for squared and 00B3 for cubed). This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`km²`",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/totalAreaSampledUnit"
+          },
+          {
+            "name": "totalAreaSampledValue",
+            "title": "Total Area Sampled Value",
+            "description": "A numeric value for the total area, volume or distance surveyed during the eco:Survey.",
+            "notes": "This value is always less than or equal to the eco:geospatialScopeAreaValue because it reflects the portion of the geospatialScope that was actually sampled. An eco:totalAreaSampledValue must have a corresponding eco:totalAreaSampledUnit.",
+            "examples": "`0.8`",
+            "type": "number",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/totalAreaSampledValue",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "isAbsenceReported",
+            "title": "Is Absence Reported",
+            "description": "Taxonomic absences were reported.",
+            "notes": "Absences can be reported at any taxonomic level. Recommended best practice is to follow the TDWG Boolean Controlled Vocabulary http://rs.tdwg.org/tag/doc/boolean/.",
+            "examples": "`true`; `false`",
+            "type": "boolean",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/isAbsenceReported"
+          },
+          {
+            "name": "hasNonTargetTaxa",
+            "title": "Has Non Target Taxa",
+            "description": "One or more dwc:Occurrences of taxa outside the target taxonomic scope (the combination of eco:targetTaxonomicScope and eco:excludedTaxonomicScope) were detected and reported for an eco:Survey.",
+            "notes": "This term is meant to alert users to the presence of non-target taxa (in some disciplines called “bycatch”) reported in an eco:Survey. This term is relevant only if a target taxonomic scope is declared. Taxonomic scope is based on the combination of eco:targetTaxonomicScope and eco:excludedTaxonomicScope. Examination of the taxonomic scope is needed in order to identify the non-target taxa. It should be possible to confirm the expectations by investigating the dwc:Occurrences in an eco:Survey and in its child eco:Surveys (if available) or by exploring eco:nonTargetTaxa for an eco:Survey (if populated). The value of this term should be 'true' if dwc:Occurrences of taxa outside the taxonomic scope as defined at the time of an eco:Survey are reported, otherwise the value of this term should be 'false'. Recommended best practice is to follow the TDWG Boolean Controlled Vocabulary http://rs.tdwg.org/tag/doc/boolean/.",
+            "examples": "`true`; `false`",
+            "type": "boolean",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/hasNonTargetTaxa"
+          },
+          {
+            "name": "inventoryTypes",
+            "title": "Inventory Types",
+            "description": "The types of search processes used to conduct an eco:Survey.",
+            "notes": "This term is only relevant if an eco:Survey represents an inventory. Recommended best practice is to use a controlled vocabulary. Recommended best practice is to separate multiple values in a list with space vertical bar space ( | ). This term has an equivalent in the ecoiri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`restrictedSearch`; `openSearch`; `opportunisticSearch`; `adventitious`; `compilation`; `openSearch | opportunisticSearch`",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/inventoryTypes"
+          },
+          {
+            "name": "isAbundanceReported",
+            "title": "Is Abundance Reported",
+            "description": "The number of dwc:Organisms collected or observed was reported.",
+            "notes": "Typically the abundance values would be reported in the dwc:organismQuantity and dwc:organismQuantityType terms for the child dwc:Occurrence records for an eco:Survey. Recommended best practice is to follow the TDWG Boolean Controlled Vocabulary http://rs.tdwg.org/tag/doc/boolean/.",
+            "examples": "`true`; `false`",
+            "type": "boolean",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/isAbundanceReported"
+          },
+          {
+            "name": "isAbundanceCapReported",
+            "title": "Is Abundance Cap Reported",
+            "description": "A maximum number of dwc:Organisms was reported, as specified or restricted by the protocol used.",
+            "notes": "Values of abundance cap should be captured under the term eco:abundanceCap. Recommended best practice is to follow the TDWG Boolean Controlled Vocabulary http://rs.tdwg.org/tag/doc/boolean/.",
+            "examples": "`true`; `false`",
+            "type": "boolean",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/isAbundanceCapReported"
+          },
+          {
+            "name": "hasVouchers",
+            "title": "Has Vouchers",
+            "description": "One or more specimen vouchers were collected during an eco:Survey.",
+            "notes": "Recommended best practice is to follow the TDWG Boolean Controlled Vocabulary http://rs.tdwg.org/tag/doc/boolean/.",
+            "examples": "`true`; `false`",
+            "type": "boolean",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/hasVouchers"
+          },
+          {
+            "name": "voucherInstitutions",
+            "title": "Voucher Institutions",
+            "description": "A list (concatenated and separated) of the names or acronyms of the institutions where vouchers collected during an eco:Survey were deposited.",
+            "notes": "Recommended best practice is to separate multiple values in a list with space vertical bar space ( | ).",
+            "examples": "`FMNH`; `AMNH | MVZ`; `Nairobi National Museum`",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/voucherInstitutions"
+          },
+          {
+            "name": "samplingProtocol_fk",
+            "title": "Sampling Protocol (Foreign Key)",
+            "description": "An identifier for a dwc:Protocol used as a sampling protocol.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/protocolID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "sampleSizeValue",
+            "title": "Sample Size Value",
+            "description": "A numeric value for a measurement of the size (time duration, length, area, or volume) of a sample in a sampling dwc:Event.",
+            "notes": "A dwc:sampleSizeValue must have a corresponding dwc:sampleSizeUnit.",
+            "examples": "`5` (sampleSizeValue) with `metre` (sampleSizeUnit)",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/sampleSizeValue"
+          },
+          {
+            "name": "sampleSizeUnit",
+            "title": "Sample Size Unit",
+            "description": "The unit of measurement of the size (time duration, length, area, or volume) of a sample in a sampling dwc:Event.",
+            "notes": "A dwc:sampleSizeUnit must have a corresponding dwc:sampleSizeValue, e.g., `5` for dwc:sampleSizeValue with `m` for dwc:sampleSizeUnit. This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`minute`; `hour`; `day`; `metre`; `square metre`; `cubic metre`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/sampleSizeUnit"
+          },
+          {
+            "name": "samplingPerformedBy_fk",
+            "title": "Sampling Performed By (Foreign Key)",
+            "description": "An identifier for a dcterms:Agent responsible for sampling.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/agentID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "isSamplingEffortReported",
+            "title": "Is Sampling Effort Reported",
+            "description": "The sampling effort associated with an eco:Survey was reported.",
+            "notes": "Typically values of effort would be captured under the terms eco:samplingEffortValue and eco:samplingEffortUnit. Recommended best practice is to follow the TDWG Boolean Controlled Vocabulary http://rs.tdwg.org/tag/doc/boolean/.",
+            "examples": "`true`; `false`",
+            "type": "boolean",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/isSamplingEffortReported"
+          }
+        ],
+        "primaryKey": "survey_pk",
+        "weakPrimaryKey": "surveyID",
+        "foreignKeys": [
+          {
+            "fields": "event_fk",
+            "predicate": "has context",
+            "reference": {
+              "resource": "event",
+              "fields": "event_pk"
+            }
+          },
+          {
+            "fields": "samplingProtocol_fk",
+            "predicate": "followed",
+            "reference": {
+              "resource": "protocol",
+              "fields": "protocol_pk"
+            }
+          },
+          {
+            "fields": "samplingPerformedBy_fk",
+            "predicate": "sampling performed by",
+            "reference": {
+              "resource": "agent",
+              "fields": "agent_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "survey-target",
+      "path": "survey-target.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/survey-target",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "survey-target",
+        "title": "Survey Target",
+        "description": "One or more scopes that describe a target for dwc:Occurrences in an eco:Survey.",
+        "notes": "",
+        "examples": "`all bird species`; `all bird species except Larus gulls, fulmars and kittiwakes`; `reproductive female Ctenomys sociabilis (only)`; `Oncorhynchus mykiss and Oncorhynchus clarkii (only)`, `all total lengths except < 12 inches`",
+        "namespace": "eco",
+        "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/SurveyTarget",
+        "fields": [
+          {
+            "name": "surveyTarget_pk",
+            "title": "Survey Target (Primary Key)",
+            "description": "A unique identifier for an eco:SurveyTarget.",
+            "notes": "The value in this field MAY be changed in aggregation to guarantee uniqueness.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/surveyTargetID",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "surveyTargetDescription",
+            "title": "Survey Target Description",
+            "description": "A verbatim description of an eco:SurveyTarget.",
+            "notes": "",
+            "examples": "`all passerine birds`; `all flowering Rosaceae`",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/surveyTargetDescription"
+          },
+          {
+            "name": "isSurveyTargetFullyReported",
+            "title": "Is Survey Target Fully Reported",
+            "description": "Whether an eco:SurveyTarget can be used to infer absence of detection because all counts of detected dwc:Occurrences matching an eco:SurveyTarget were fully reported.",
+            "notes": "Recommended best practice is to follow the TDWG Boolean Controlled Vocabulary http://rs.tdwg.org/tag/doc/boolean/. If true (the survey target is fully reported - nothing was left unreported), then this enables inference of absence of detection for everything in that eco:SurveyTarget that is included but that does not appear in the counts (absent counts signify absence of detection).",
+            "examples": "`true`; `false`",
+            "type": "boolean",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/isSurveyTargetFullyReported",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "surveyTargetRemarks",
+            "title": "Survey Target Remarks",
+            "description": "Comments or notes about an eco:SurveyTarget.",
+            "notes": "",
+            "examples": "`Survey target scopes reflect post-facto filtering, not original survey design.`",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/surveyTargetRemarks"
+          }
+        ],
+        "primaryKey": "surveyTarget_pk"
+      }
+    },
+    {
+      "name": "survey-target-descriptor",
+      "path": "survey-target-descriptor.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/survey-target-descriptor",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "survey-target-descriptor",
+        "title": "Survey Target Descriptor",
+        "description": "A combination of a survey target value and a survey target type for a given eco:SurveyTarget.",
+        "notes": "",
+        "examples": "`taxon: Aves`; `pathway: transportContaminant`; `minimumTotalLength: 20 cm`",
+        "namespace": "eco",
+        "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/SurveyTargetDescriptor",
+        "fields": [
+          {
+            "name": "surveyTarget_fk",
+            "title": "Survey Target (Foreign Key)",
+            "description": "An identifier for an eco:SurveyTarget.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/surveyTargetID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "surveyTargetType",
+            "title": "Survey Target Type",
+            "description": "A category that best matches the nature of a scope in an eco:SurveyTarget.",
+            "notes": "Recommended best practice is to use a controlled vocabulary.",
+            "examples": "`taxon`; `habitat`; `establishmentMeans`; `growthForm`; `sex`; `lifeStage`; `minimum length`",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/surveyTargetType"
+          },
+          {
+            "name": "surveyTargetValue",
+            "title": "Survey Target Value",
+            "description": "A value to include or exclude in a scope categorized by eco:surveyTargetType.",
+            "notes": "Recommended best practice is to use a controlled vocabulary.",
+            "examples": "`Aves`; `oak savannah`; `native`; `tree`; `female`; `adult`; `height`; `weight`",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/surveyTargetValue"
+          },
+          {
+            "name": "includeOrExclude",
+            "title": "Include Or Exclude",
+            "description": "Whether to include or exclude eco:surveyTargetValue in a scope categorized by eco:surveyTargetType.",
+            "notes": "Combinations of eco:SurveyTarget records of inclusions and exclusions can define complex scopes such as all flying adult Aves except Passeriformes. Recommended best practice is to use a controlled vocabulary consisting of 'include' and 'exclude' only.",
+            "examples": "`include`; `exclude`",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/includeOrExclude",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "surveyTarget_fk",
+            "predicate": "for target",
+            "reference": {
+              "resource": "survey-target",
+              "fields": "surveyTarget_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "survey-survey-target",
+      "path": "survey-survey-target.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/survey-survey-target",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "survey-survey-target",
+        "title": "Survey Survey Target",
+        "description": "An eco:SurveyTarget used for an eco:Survey.",
+        "notes": "",
+        "examples": "",
+        "namespace": "",
+        "dcterms:isVersionOf": "http://example.com/term-pending//survey-survey-target",
+        "fields": [
+          {
+            "name": "survey_fk",
+            "title": "Survey (Foreign Key)",
+            "description": "An identifier for an eco:Survey.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/surveyID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "surveyTarget_fk",
+            "title": "Survey Target (Foreign Key)",
+            "description": "An identifier for an eco:SurveyTarget.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/surveyTargetID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "survey_fk",
+            "predicate": "target for",
+            "reference": {
+              "resource": "survey",
+              "fields": "survey_pk"
+            }
+          },
+          {
+            "fields": "surveyTarget_fk",
+            "predicate": "has target",
+            "reference": {
+              "resource": "survey-target",
+              "fields": "surveyTarget_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "occurrence",
+      "path": "occurrence.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/occurrence",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "occurrence",
+        "title": "Occurrence",
+        "description": "A dwc:Event that establishes the state of a dwc:Organism at a particular place and time.",
+        "notes": "",
+        "examples": "`a wolf pack on the shore of Kluane Lake in 1988`; `a virus in a plant leaf in the New York Botanical Garden at 15:29 on 2014-10-23`; `a fungus in Central Park in the summer of 1929`",
+        "namespace": "dwc",
+        "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/Occurrence",
+        "fields": [
+          {
+            "name": "occurrence_pk",
+            "title": "Occurrence (Primary Key)",
+            "description": "A unique identifier for a dwc:Occurrence.",
+            "notes": "The value in this field MAY be changed in aggregation to guarantee uniqueness.",
+            "examples": "`http://arctos.database.museum/guid/MSB:Mamm:233627`; `000866d2-c177-4648-a200-ead4007051b9`; `urn:catalog:UWBM:Bird:89776`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/occurrenceID",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "occurrenceID",
+            "title": "Occurrence ID",
+            "description": "An identifier for a dwc:Occurrence.",
+            "notes": "The value in this field MUST be preserved in aggregation. Recommended best practice is to use a globally unique identifier.",
+            "examples": "`http://arctos.database.museum/guid/MSB:Mamm:233627`; `000866d2-c177-4648-a200-ead4007051b9`; `urn:catalog:UWBM:Bird:89776`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/occurrenceID"
+          },
+          {
+            "name": "event_fk",
+            "title": "Event (Foreign Key)",
+            "description": "An identifier for a dwc:Event.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "occurrenceProtocol_fk",
+            "title": "Occurrence Protocol (Foreign Key)",
+            "description": "An identifier for a dwc:Protocol used for a dwc:Occurrence.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/protocolID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "surveyTarget_fk",
+            "title": "Survey Target (Foreign Key)",
+            "description": "An identifier for an eco:SurveyTarget.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/surveyTargetID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "organismQuantity",
+            "title": "Organism Quantity",
+            "description": "A number or enumeration value for the quantity of dwc:Organisms.",
+            "notes": "A dwc:organismQuantity must have a corresponding dwc:organismQuantityType.",
+            "examples": "`27` (organismQuantity) with `individuals` (organismQuantityType); `12.5` (organismQuantity) with `% biomass` (organismQuantityType); `r` (organismQuantity) with `Braun-Blanquet Scale` (organismQuantityType); `many` (organismQuantity) with `individuals` (organismQuantityType)",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/organismQuantity"
+          },
+          {
+            "name": "organismQuantityType",
+            "title": "Organism Quantity Type",
+            "description": "The type of quantification system used for the quantity of dwc:Organisms.",
+            "notes": "A dwc:organismQuantityType must have a corresponding dwc:organismQuantity. This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`27` (organismQuantity) with `individuals` (organismQuantityType); `12.5` (organismQuantity) with `% biomass` (organismQuantityType); `r` (organismQuantity) with `Braun-Blanquet Scale` (organismQuantityType); `many` (organismQuantity) with `individuals` (organismQuantityType)",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/organismQuantityType"
+          },
+          {
+            "name": "occurrenceStatus",
+            "title": "Occurrence Status",
+            "description": "A statement about the detection or non-detection of a dwc:Organism during a dwc:Event.",
+            "notes": "For dwc:Occurrences, the default vocabulary is recommended to consist of 'detected' and 'notDetected', but can be extended by implementers with good justification. This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`detected`; `notDetected`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/occurrenceStatus",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "occurrenceRemarks",
+            "title": "Occurrence Remarks",
+            "description": "Comments or notes about the dwc:Occurrence.",
+            "notes": "",
+            "examples": "`found dead on road`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/occurrenceRemarks"
+          }
+        ],
+        "primaryKey": "occurrence_pk",
+        "weakPrimaryKey": "occurrenceID",
+        "foreignKeys": [
+          {
+            "fields": "event_fk",
+            "predicate": "has context",
+            "reference": {
+              "resource": "event",
+              "fields": "event_pk"
+            }
+          },
+          {
+            "fields": "occurrenceProtocol_fk",
+            "predicate": "followed",
+            "reference": {
+              "resource": "protocol",
+              "fields": "protocol_pk"
+            }
+          },
+          {
+            "fields": "surveyTarget_fk",
+            "predicate": "satisfied",
+            "reference": {
+              "resource": "survey-target",
+              "fields": "surveyTarget_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "material",
+      "path": "material.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/material",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "material",
+        "title": "Material",
+        "description": "An entity that can be identified, exist for some period of time, and consist in whole or in part of physical matter while it exists.",
+        "notes": "The term is defined at the most general level to admit descriptions of any subtype of material entity within the scope of Darwin Core. In particular, any kind of material sample, preserved specimen, fossil, or exemplar from living collections is intended to be subsumed under this term.",
+        "examples": "`the entire contents of a trawl`; `a subset of the contents of a trawl`; `the body of a fish`; `the stomach contents of a fish`; `a rock containing fossils`; `a fossil within a rock`; `an herbarium sheet with its attached plant specimen`; `a flower on a plant specimen`; `a pollen grain`; `a specific water sample`; `an isolated molecule of DNA`",
+        "namespace": "dwc",
+        "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/MaterialEntity",
+        "fields": [
+          {
+            "name": "materialEntity_pk",
+            "title": "Material Entity (Primary Key)",
+            "description": "A unique identifier for a dwc:MaterialEntity.",
+            "notes": "The value in this field MAY be changed in aggregation to guarantee uniqueness.",
+            "examples": "`06809dc5-f143-459a-be1a-6f03e63fc083`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/materialEntityID",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "collectionEvent_fk",
+            "title": "Collection Event (Foreign Key)",
+            "description": "An identifier for a dwc:Event during which a dwc:MaterialEntity was collected.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "evidenceForOccurrence_fk",
+            "title": "Evidence For Occurrence (Foreign Key)",
+            "description": "An identifier for a dwc:Occurrence for which a dwc:MaterialEntity provides evidence.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/occurrenceID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "materialEntityCategory",
+            "title": "Material Entity Category",
+            "description": "A high-level, mutually exclusive classification describing the fundamental substance and origin of a dwc:MaterialEntity.",
+            "notes": "Recommended best practice is to use a limited, tightly controlled vocabulary.",
+            "examples": "`preserved`; `living`; `fossilized`; `tissue`; `DNA extract`; `non-biological`; `human-made`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/materialEntityCategory"
+          },
+          {
+            "name": "materialEntityType",
+            "title": "Material Entity Type",
+            "description": "A more generic classification of a dwc:MaterialEntity than dwc:preparations but less broad than dwc:materialEntityCategory.",
+            "notes": "Recommended best practice is to use a controlled vocabulary. This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`Macro-object`; `Micro-object`; `Oversized object`; `Cut/polished gemstone`; `Compound Specimen`; `Core`; `Mixed Materials`; `Environmental sample`; `Microscope slide`; `Spore print`; `Macrofossil`; `Mesofossil`; `Microfossil`; `Pinned object/specimen`; `Taxidermy mount`; `Blood sampling cards`; `Oversized fossil`; `Anthropogenic Artifact`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/materialEntityType"
+          },
+          {
+            "name": "institutionCode",
+            "title": "Institution Code",
+            "description": "A name (or acronym) in use by an institution having custody of a dwc:MaterialEntity.",
+            "notes": "",
+            "examples": "`MVZ`; `FMNH`; `CLO`; `UCMP`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/institutionCode"
+          },
+          {
+            "name": "collectionCode",
+            "title": "Collection Code",
+            "description": "A name, acronym, coden, or initialism identifying a collection.",
+            "notes": "",
+            "examples": "`Mammals`; `Hildebrandt`; `EBIRD`; `VP`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/collectionCode"
+          },
+          {
+            "name": "catalogNumber",
+            "title": "Catalog Number",
+            "description": "An identifier (preferably unique) for a dwc:MaterialEntity within a collection.",
+            "notes": "",
+            "examples": "`145732`; `145732a`; `2008.1334`; `R-4313`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/catalogNumber"
+          },
+          {
+            "name": "collectorNumber",
+            "title": "Collector Number",
+            "description": "An identifier given to a dwc:MaterialEntity at the time it was collected.",
+            "notes": "Often serves as a link between field notes and a dwc:MaterialEntity, such as a specimen collector's number.",
+            "examples": "`OPP 7101`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/recordNumber"
+          },
+          {
+            "name": "collectedBy_fk",
+            "title": "Collected By (Foreign Key)",
+            "description": "An identifier for the dcterms:Agent responsible for collecting a dwc:MaterialEntity.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/version/recordedByID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "preparations",
+            "title": "Preparations",
+            "description": "A list (concatenated and separated) of preparations and preservation methods for a dwc:MaterialEntity.",
+            "notes": "Recommended best practice is to separate the values in a list with space vertical bar space (` | `). This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`fossil`; `cast`; `photograph`; `DNA extract`; `skin | skull | skeleton`; `whole animal (EtOH) | tissue (EDTA)`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/preparations"
+          }
+        ],
+        "primaryKey": "materialEntity_pk",
+        "foreignKeys": [
+          {
+            "fields": "collectionEvent_fk",
+            "predicate": "collected during",
+            "reference": {
+              "resource": "event",
+              "fields": "event_pk"
+            }
+          },
+          {
+            "fields": "evidenceForOccurrence_fk",
+            "predicate": "evidence for",
+            "reference": {
+              "resource": "occurrence",
+              "fields": "occurrence_pk"
+            }
+          },
+          {
+            "fields": "collectedBy_fk",
+            "predicate": "collected by",
+            "reference": {
+              "resource": "agent",
+              "fields": "agent_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "identification",
+      "path": "identification.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/identification",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "identification",
+        "title": "Identification",
+        "description": "A classification of a resource according to a classification scheme.",
+        "notes": "For biology, the assignment of a scientific name or taxon concept to a dwc:Organism.",
+        "examples": "`a subspecies determination of an organism`; `a nomenclatural act designating a specimen as a holotype`",
+        "namespace": "dwc",
+        "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/Identification",
+        "fields": [
+          {
+            "name": "identification_pk",
+            "title": "Identification (Primary Key)",
+            "description": "A unique identifier for a dwc:Identification.",
+            "notes": "The value in this field MAY be changed in aggregation to guarantee uniqueness.",
+            "examples": "`9992`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/identificationID",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "materialEntity_fk",
+            "title": "Material Entity (Foreign Key)",
+            "description": "An identifier for a dwc:MaterialEntity based on which a dwc:Identification was made.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/materialEntityID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "occurrence_fk",
+            "title": "Occurrence (Foreign Key)",
+            "description": "An identifier for a dwc:Occurrence based on which a dwc:Identification was made.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/occurrenceID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "verbatimIdentification",
+            "title": "Verbatim Identification",
+            "description": "A string representing the classification as it appeared in the original record.",
+            "notes": "This term is meant to allow the capture of an unaltered original identification/determination, including identification qualifiers, hybrid formulas, uncertainties, etc. This term is meant to be used in addition to dwc:geologicalMaterialNames or dwc:scientificName (and dwc:identificationQualifier etc.), not instead of it.",
+            "examples": "`Peromyscus sp.`; `Ministrymon sp. nov. 1`; `Anser anser × Branta canadensis`; `Pachyporidae?`; `Potentilla × pantotricha Soják`; `Aconitum pilipes × A. variegatum`; `Lepomis auritus x cyanellus`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/verbatimIdentification"
+          },
+          {
+            "name": "isAcceptedIdentification",
+            "title": "Is Accepted Identification",
+            "description": "An indicator that a dwc:Identification of a dwc:Organism is a currently an accepted or preferred one.",
+            "notes": "Recommended best practice is to follow the TDWG Boolean Controlled Vocabulary http://rs.tdwg.org/tag/doc/boolean/.",
+            "examples": "",
+            "type": "boolean",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/isAcceptedIdentification"
+          },
+          {
+            "name": "taxonFormula",
+            "title": "Taxon Formula",
+            "description": "A string representing the pattern to use to construct a dwc:Identification from dwc:Taxon names and identification qualifiers.",
+            "notes": "Recommended best practice is to use a controlled vocabulary such as https://arctos.database.museum/info/ctDocumentation.cfm?table=cttaxa_formula.",
+            "examples": "`A`; `not A`; `A ?`; `A or B`; `A and B`; `A x B`; `A cf.`; `A aff.`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/taxonFormula"
+          },
+          {
+            "name": "identifiedBy_fk",
+            "title": "Identified By (Foreign Key)",
+            "description": "An identifier for a dcterms:Agent responsible for making a dwc:Identification.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/identifiedByID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "identificationRemarks",
+            "title": "Identification Remarks",
+            "description": "Comments or notes about the dwc:Identification.",
+            "notes": "",
+            "examples": "`Distinguished between Anthus correndera and Anthus hellmayri based on the comparative lengths of the uñas.`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/identificationRemarks"
+          },
+          {
+            "name": "scientificName",
+            "title": "Scientific Name",
+            "description": "A scientific name string, not including authorship, date or identification qualifiers.",
+            "notes": "When applied to an Organism or Occurrence, this term should be used to represent the scientific name that was applied to the associated Organism in accordance with the Taxon to which it was or is currently identified. Names should be compliant to the most recent nomenclatural code. For example, names of hybrids for algae, fungi and plants should follow the rules of the International Code of Nomenclature for algae, fungi, and plants (Shenzhen Code Articles H.1, H.2 and H.3). Thus, use the multiplication sign `×` (Unicode `U+00D7`, HTML `&times;`) to identify a hybrid, not `x` or `X`, if possible.",
+            "examples": "`Coleoptera` (order); `Vespertilionidae` (family); `Manis` (genus); `Ctenomys sociabilis` (genus + specificEpithet); `Ambystoma tigrinum diaboli` (genus + specificEpithet + infraspecificEpithet); `Quercus agrifolia var. oxyadenia` (genus + specificEpithet + taxonRank + infraspecificEpithet); `×Agropogon littoralis`; `Mentha ×smithiana`; `Agrostis stolonifera L. × Polypogon monspeliensis`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/scientificName"
+          },
+          {
+            "name": "scientificNameAuthorship",
+            "title": "Scientific Name Authorship",
+            "description": "The authorship information for the dwc:scientificName formatted according to the conventions of the applicable dwc:nomenclaturalCode.",
+            "notes": "",
+            "examples": "`(Torr.) J.T. Howell`; `(Martinovský) Tzvelev`; `(Györfi, 1952)`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/scientificNameAuthorship"
+          },
+          {
+            "name": "taxonRank",
+            "title": "Taxon Rank",
+            "description": "The taxonomic rank of the most specific name in the dwc:scientificName.",
+            "notes": "Recommended best practice is to use a controlled vocabulary. The taxon ranks of algae, fungi and plants are defined in the International Code of Nomenclature for algae, fungi, and plants (Shenzhen Code Articles H3.2, H4.4 and H.3.1).",
+            "examples": "`subspecies`; `varietas`; `forma`; `species`; `genus`; `nothogenus`; `nothospecies`; `nothosubspecies`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/taxonRank"
+          },
+          {
+            "name": "kingdom",
+            "title": "Kingdom",
+            "description": "The full scientific name of the kingdom in which the dwc:Taxon is classified.",
+            "notes": "",
+            "examples": "`Animalia`; `Archaea`; `Bacteria`; `Chromista`; `Fungi`; `Plantae`; `Protozoa`; `Viruses`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/kingdom"
+          },
+          {
+            "name": "phylum",
+            "title": "Phylum",
+            "description": "The full scientific name of the phylum or division in which the dwc:Taxon is classified.",
+            "notes": "",
+            "examples": "`Chordata` (phylum); `Bryophyta` (division)",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/phylum"
+          },
+          {
+            "name": "class",
+            "title": "Class",
+            "description": "The full scientific name of the class in which the dwc:Taxon is classified.",
+            "notes": "",
+            "examples": "`Mammalia`; `Hepaticopsida`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/class"
+          },
+          {
+            "name": "order",
+            "title": "Order",
+            "description": "The full scientific name of the order in which the dwc:Taxon is classified.",
+            "notes": "",
+            "examples": "`Carnivora`; `Monocleales`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/order"
+          },
+          {
+            "name": "family",
+            "title": "Family",
+            "description": "The full scientific name of the family in which the dwc:Taxon is classified.",
+            "notes": "",
+            "examples": "`Felidae`; `Monocleaceae`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/family"
+          },
+          {
+            "name": "genus",
+            "title": "Genus",
+            "description": "The full scientific name of the genus in which the dwc:Taxon is classified.",
+            "notes": "",
+            "examples": "`Puma`; `Monoclea`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/genus"
+          },
+          {
+            "name": "specificEpithet",
+            "title": "Specific Epithet",
+            "description": "The name of the first or species epithet of the dwc:scientificName.",
+            "notes": "",
+            "examples": "`concolor`; `gottschei`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/specificEpithet"
+          },
+          {
+            "name": "infraspecificEpithet",
+            "title": "Infraspecific Epithet",
+            "description": "The name of the lowest or terminal infraspecific of the dwc:scientificName.",
+            "notes": "In botany, name strings in literature and identifications may have multiple infraspecific ranks. According to the International Code of Nomenclature for algae, fungi, and plants (Shenzhen Code Articles 6.7 & Art. 24.1), valid names only have two epithets, with the lowest rank being the dwc:infraspecificEpithet. For example: the dwc:infraspecificEpithet in the string `Indigofera charlieriana subsp. sessilis var. scaberrima` is `scaberrima` and the dwc:scientificName is `Indigofera charlieriana var. scaberrima (Schinz) J.B.Gillett`. Use dwc:verbatimIdentification for the full name string used in a dwc:Identification.",
+            "examples": "`concolor` (for scientificName `Puma concolor concolor`); `oxyadenia` (for scientificName `Quercus agrifolia var. oxyadenia`); `laxa` (for scientificName `Cheilanthes hirta f. laxa`); `scaberrima` (for scientificName `Indigofera charlieriana var. scaberrima`)",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/infraspecificEpithet"
+          },
+          {
+            "name": "nomenclaturalCode",
+            "title": "Nomenclatural Code",
+            "description": "The nomenclatural code (or codes in the case of an ambiregnal name) under which the dwc:scientificName is constructed.",
+            "notes": "Recommended best practice is to use a controlled vocabulary.",
+            "examples": "`ICN`; `ICZN`; `BC`; `ICNCP`; `BioCode`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/nomenclaturalCode"
+          }
+        ],
+        "primaryKey": "identification_pk",
+        "foreignKeys": [
+          {
+            "fields": "materialEntity_fk",
+            "predicate": "of a",
+            "reference": {
+              "resource": "material",
+              "fields": "materialEntity_pk"
+            }
+          },
+          {
+            "fields": "occurrence_fk",
+            "predicate": "based on",
+            "reference": {
+              "resource": "occurrence",
+              "fields": "occurrence_pk"
+            }
+          },
+          {
+            "fields": "identifiedBy_fk",
+            "predicate": "identified by",
+            "reference": {
+              "resource": "agent",
+              "fields": "agent_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "identification-taxon",
+      "path": "identification-taxon.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/identification-taxon",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "identification-taxon",
+        "title": "Identification Taxon",
+        "description": "A construct of components and positions of dwc:Taxa in a dwc:Identification.",
+        "notes": "",
+        "examples": "",
+        "namespace": "",
+        "dcterms:isVersionOf": "http://example.com/term-pending//identification-taxon",
+        "fields": [
+          {
+            "name": "identification_fk",
+            "title": "Identification (Foreign Key)",
+            "description": "An identifier for a dwc:Identification.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/identificationID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "taxonSortOrder",
+            "title": "Taxon Sort Order",
+            "description": "A numerical position of a dwc:Taxon in a dwc:taxonFormula.",
+            "notes": "The number signifies which dwc:Taxon in the related dwc:taxonFormula this record refers to (e.g., `1` refs to the `A` in the dwc:taxonFormula \"A x B\").",
+            "examples": "`1`; `2`",
+            "type": "integer",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/taxonSortOrder",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scientificName",
+            "title": "Scientific Name",
+            "description": "A scientific name string, not including authorship, date or identification qualifiers.",
+            "notes": "",
+            "examples": "`Coleoptera` (order); `Vespertilionidae` (family); `Manis` (genus); `Ctenomys sociabilis` (genus + specificEpithet); `Ambystoma tigrinum diaboli` (genus + specificEpithet + infraspecificEpithet); `Quercus agrifolia var. oxyadenia` (genus + specificEpithet + taxonRank + infraspecificEpithet); `×Agropogon littoralis`; `Mentha ×smithiana`; `Agrostis stolonifera L. × Polypogon monspeliensis`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/scientificName"
+          },
+          {
+            "name": "scientificNameAuthorship",
+            "title": "Scientific Name Authorship",
+            "description": "The authorship information for a dwc:scientificName formatted according to the conventions of the applicable dwc:nomenclaturalCode.",
+            "notes": "",
+            "examples": "`(Torr.) J.T. Howell`; `(Martinovský) Tzvelev`; `(Györfi, 1952)`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/scientificNameAuthorship"
+          },
+          {
+            "name": "taxonRank",
+            "title": "Taxon Rank",
+            "description": "A taxonomic rank of the most specific name in a dwc:scientificName.",
+            "notes": "Recommended best practice is to use a controlled vocabulary. The taxon ranks of algae, fungi and plants are defined in the International Code of Nomenclature for algae, fungi, and plants (Shenzhen Code Articles H3.2, H4.4 and H.3.1).",
+            "examples": "`subspecies`; `varietas`; `forma`; `species`; `genus`; `nothogenus`; `nothospecies`; `nothosubspecies`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/taxonRank"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "identification_fk",
+            "predicate": "for",
+            "reference": {
+              "resource": "identification",
+              "fields": "identification_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "identification-agent-role",
+      "path": "identification-agent-role.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/identification-agent-role",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "identification-agent-role",
+        "title": "Identification Agent Role",
+        "description": "A role filled by a dcterms:Agent with respect to a dwc:Identification.",
+        "notes": "",
+        "examples": "",
+        "namespace": "",
+        "dcterms:isVersionOf": "http://example.com/term-pending//identification-agent-role",
+        "fields": [
+          {
+            "name": "identification_fk",
+            "title": "Identification (Foreign Key)",
+            "description": "An identifier for a dwc:Identification.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/identificationID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "agent_fk",
+            "title": "Agent (Foreign Key)",
+            "description": "An identifier for a dcterms:Agent.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/agentID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "agentRole",
+            "title": "Agent Role",
+            "description": "A category that best matches the nature of a role of a dcterms:Agent.",
+            "notes": "Recommended best practice is to use a controlled vocabulary for the roles appropriate to the class of resource a dcterms:AgentRole is related to.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/relationshipOfResource"
+          },
+          {
+            "name": "agentRoleOrder",
+            "title": "Agent Role Order",
+            "description": "A numerical position of an AgentRole in a set of AgentRoles that have the same combination of agentRole, agentRoleIRI, agentRoleSource and related target identifier.",
+            "notes": "One could use dwc:agentRoleOrder to create an ordered list of collectors (dwc:agentRole = 'collector') for a dwc:MaterialEntity, for example. The first would have dwc:agentRoleOrder=1, the second would have dwc:agentRoleOrder=2.",
+            "examples": "",
+            "type": "integer",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/agentRoleOrder",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "identification_fk",
+            "predicate": "role for",
+            "reference": {
+              "resource": "identification",
+              "fields": "identification_pk"
+            }
+          },
+          {
+            "fields": "agent_fk",
+            "predicate": "role holder",
+            "reference": {
+              "resource": "agent",
+              "fields": "agent_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "event-assertion",
+      "path": "event-assertion.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/event-assertion",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "event-assertion",
+        "title": "Event Assertion",
+        "description": "A dwc:Assertion made by a dcterms:Agent about a dwc:Event.",
+        "notes": "",
+        "examples": "",
+        "namespace": "dwc",
+        "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/MeasurementOrFact",
+        "fields": [
+          {
+            "name": "assertionID",
+            "title": "Assertion ID",
+            "description": "An identifier for a dwc:Assertion.",
+            "notes": "Recommended best practice is to use a globally unique identifier.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/assertionID",
+            "constraints": {
+              "required": false,
+              "unique": true
+            }
+          },
+          {
+            "name": "event_fk",
+            "title": "Event (Foreign Key)",
+            "description": "An identifier for a dwc:Event.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "assertionType",
+            "title": "Assertion Type",
+            "description": "A category that best matches the nature of a dwc:Assertion.",
+            "notes": "Recommended best practice is to use a controlled vocabulary. This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`tail length`; `temperature`; `trap line length`; `survey area`; `trap type`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/assertionType"
+          },
+          {
+            "name": "assertionTypeIRI",
+            "title": "Assertion Type IRI",
+            "description": "An IRI of a controlled vocabulary value for a type of dwc:Assertion.",
+            "notes": "Recommended best practice is to use an IRI for a term in a controlled vocabulary.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwciri",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/iri/measurementType"
+          },
+          {
+            "name": "assertionValue",
+            "title": "Assertion Value",
+            "description": "An asserted value.",
+            "notes": "",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/assertionValue"
+          },
+          {
+            "name": "assertionUnit",
+            "title": "Assertion Unit",
+            "description": "Unit associated with the value in dwc:assertionValue.",
+            "notes": "Recommended best practice is to use a controlled vocabulary such as the Ontology of Units of Measure http://www.wurvoc.org/vocabularies/om-1.8/ of SI units, derived units, or other non-SI units accepted for use within the SI. For units that are composed of multiple parts, use the patterns as given in \"A Primer for Communicating Mathematics via Plain Text\" (https://cse.sc.edu/~fenner/latex-ASCII.pdf) by Stephen Fenner (e.g., `g/cm^3` for grams per cubic centimeter). For other units, provide the value as a recognizable standard (e.g., '%') or written out in full and in the plural (e.g., `individuals`). It is fine to provide non-SI units in the original language of the dataset.",
+            "examples": "`m`; `s`; `g`; `ml`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/assertionUnit"
+          },
+          {
+            "name": "assertionBy_fk",
+            "title": "Assertion By (Foreign Key)",
+            "description": "An identifier for a dcterms:Agent responsible for making a dwc:Assertion.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/agentID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "assertionProtocol_fk",
+            "title": "Assertion Protocol (Foreign Key)",
+            "description": "An identifier for a dwc:Protocol used to make a dwc:Assertion.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/protocolID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "assertionReferences",
+            "title": "Assertion References",
+            "description": "A list (concatenated and separated) of dcterms:BibliographicResources associated with a dwc:Assertion.",
+            "notes": "Recommended best practice is to separate the values in a list with space vertical bar space (` | `).",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/assertionReferences"
+          },
+          {
+            "name": "assertionRemarks",
+            "title": "Assertion Remarks",
+            "description": "Comments or notes about a dwc:Assertion.",
+            "notes": "",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/assertionRemarks"
+          }
+        ],
+        "weakPrimaryKey": "assertionID",
+        "foreignKeys": [
+          {
+            "fields": "event_fk",
+            "predicate": "about",
+            "reference": {
+              "resource": "event",
+              "fields": "event_pk"
+            }
+          },
+          {
+            "fields": "assertionBy_fk",
+            "predicate": "asserted by",
+            "reference": {
+              "resource": "agent",
+              "fields": "agent_pk"
+            }
+          },
+          {
+            "fields": "assertionProtocol_fk",
+            "predicate": "followed",
+            "reference": {
+              "resource": "protocol",
+              "fields": "protocol_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "occurrence-assertion",
+      "path": "occurrence-assertion.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/occurrence-assertion",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "occurrence-assertion",
+        "title": "Occurrence Assertion",
+        "description": "A dwc:Assertion made by a dcterms:Agent about a dwc:Occurrence.",
+        "notes": "",
+        "examples": "",
+        "namespace": "dwc",
+        "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/MeasurementOrFact",
+        "fields": [
+          {
+            "name": "assertionID",
+            "title": "Assertion ID",
+            "description": "An identifier for a dwc:Assertion.",
+            "notes": "Recommended best practice is to use a globally unique identifier.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/assertionID",
+            "constraints": {
+              "required": false,
+              "unique": true
+            }
+          },
+          {
+            "name": "occurrence_fk",
+            "title": "Occurrence (Foreign Key)",
+            "description": "An identifier for a dwc:Occurrence.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/occurrenceID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "assertionType",
+            "title": "Assertion Type",
+            "description": "A category that best matches the nature of a dwc:Assertion.",
+            "notes": "Recommended best practice is to use a controlled vocabulary. This term has an equivalent in the dwciri: namespace that allows only an IRI as a value, whereas this term allows for any string literal value.",
+            "examples": "`tail length`; `temperature`; `trap line length`; `survey area`; `trap type`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/assertionType"
+          },
+          {
+            "name": "assertionValue",
+            "title": "Assertion Value",
+            "description": "An asserted value.",
+            "notes": "",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/assertionValue"
+          },
+          {
+            "name": "assertionBy_fk",
+            "title": "Assertion By (Foreign Key)",
+            "description": "An identifier for a dcterms:Agent responsible for making a dwc:Assertion.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/agentID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "assertionProtocol_fk",
+            "title": "Assertion Protocol (Foreign Key)",
+            "description": "An identifier for a dwc:Protocol used to make a dwc:Assertion.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/protocolID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "assertionReferences",
+            "title": "Assertion References",
+            "description": "A list (concatenated and separated) of dcterms:BibliographicResources associated with a dwc:Assertion.",
+            "notes": "Recommended best practice is to separate the values in a list with space vertical bar space (` | `).",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/assertionReferences"
+          },
+          {
+            "name": "assertionRemarks",
+            "title": "Assertion Remarks",
+            "description": "Comments or notes about a dwc:Assertion.",
+            "notes": "",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/assertionRemarks"
+          }
+        ],
+        "weakPrimaryKey": "assertionID",
+        "foreignKeys": [
+          {
+            "fields": "occurrence_fk",
+            "predicate": "about",
+            "reference": {
+              "resource": "occurrence",
+              "fields": "occurrence_pk"
+            }
+          },
+          {
+            "fields": "assertionBy_fk",
+            "predicate": "asserted by",
+            "reference": {
+              "resource": "agent",
+              "fields": "agent_pk"
+            }
+          },
+          {
+            "fields": "assertionProtocol_fk",
+            "predicate": "followed",
+            "reference": {
+              "resource": "protocol",
+              "fields": "protocol_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "agent",
+      "path": "agent.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/agent",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "agent",
+        "title": "Agent",
+        "description": "A resource that acts or has the power to act.",
+        "notes": "A person, group, organization, machine, software or other entity that can act. Membership in the dcterms:Agent class is determined by the capacity to act, even if not doing so in a specific context. To act: To participate in an event or process by contributing through behavior, operation, or an effect resulting from active participation — regardless of whether that contribution is intentional, volitional, or conscious.",
+        "examples": "`Carl Linnaeus`; `The Terra Nova Expedition`; `The National Science Foundation`; `The El Yunque National Forest ARBIMON System`; `ChatGPT`",
+        "namespace": "dcterms",
+        "dcterms:isVersionOf": "http://purl.org/dc/terms/Agent",
+        "fields": [
+          {
+            "name": "agent_pk",
+            "title": "Agent (Primary Key)",
+            "description": "A unique identifier for a dcterms:Agent.",
+            "notes": "The value in this field MAY be changed in aggregation to guarantee uniqueness.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/agentID",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "agentType",
+            "title": "Agent Type",
+            "description": "A category that best matches the nature of a dcterms:Agent.",
+            "notes": "Recommended best practice is to use a controlled vocabulary.",
+            "examples": "`person`; `group`; `organization`; `camera`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/agentType"
+          },
+          {
+            "name": "preferredAgentName",
+            "title": "Preferred Agent Name",
+            "description": "A name of a dcterms:Agent preferred in searches and results.",
+            "notes": "",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dcterms",
+            "dcterms:isVersionOf": "http://purl.org/dc/terms/title"
+          },
+          {
+            "name": "agentRemarks",
+            "title": "Agent Remarks",
+            "description": "Comments or notes about a dcterms:Agent.",
+            "notes": "",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/agentRemarks"
+          }
+        ],
+        "primaryKey": "agent_pk"
+      }
+    },
+    {
+      "name": "protocol",
+      "path": "protocol.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/protocol",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "protocol",
+        "title": "Protocol",
+        "description": "A method used during an action.",
+        "notes": "",
+        "examples": "`a pitfall trap method for sampling ground-dwelling arthropods`; `a point-radius georeferencing method`; `a linear regression model to estimate body mass from skeletal measurements`; `a Bayesian phylogenetic inference method`",
+        "namespace": "dwc",
+        "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/Protocol",
+        "fields": [
+          {
+            "name": "protocol_pk",
+            "title": "Protocol (Primary Key)",
+            "description": "A unique identifier for a dwc:Protocol.",
+            "notes": "The value in this field MAY be changed in aggregation to guarantee uniqueness.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/protocolID",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "protocolType",
+            "title": "Protocol Type",
+            "description": "A category that best matches the nature of a dwc:Protocol.",
+            "notes": "Recommended best practice is to use a controlled vocabulary.",
+            "examples": "`measurement`; `georeference`; `chronometric age`; `chronometric age conversion`; `sampling effort`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/protocolType"
+          },
+          {
+            "name": "protocolName",
+            "title": "Protocol Name",
+            "description": "A name of a dwc:Protocol.",
+            "notes": "`ad hoc observation`; `bottom trawl`; `point count`; `UV light trap`",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dcterms",
+            "dcterms:isVersionOf": "http://purl.org/dc/terms/title"
+          },
+          {
+            "name": "protocolDescription",
+            "title": "Protocol Description",
+            "description": "A detailed description of a dwc:Protocol.",
+            "notes": "",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/protocolDescription"
+          },
+          {
+            "name": "protocolReferences",
+            "title": "Protocol References",
+            "description": "A list (concatenated and separated) of dcterms:BibliographicResources used in a dwc:Protocol.",
+            "notes": "Recommended best practice is to separate multiple values in a list with space vertical bar space (` | `).",
+            "examples": "`Penguins from space: faecal stains reveal the location of emperor penguin colonies, https://doi.org/10.1111/j.1466-8238.2009.00467.x`",
+            "type": "string",
+            "format": "default",
+            "namespace": "eco",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/eco/terms/protocolReferences"
+          }
+        ],
+        "primaryKey": "protocol_pk"
+      }
+    },
+    {
+      "name": "bibliographic-resource",
+      "path": "bibliographic-resource.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/bibliographic-resource",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "bibliographic-resource",
+        "title": "Bibliographic Resource",
+        "description": "A book, article, or other documentary resource.",
+        "notes": "",
+        "examples": "",
+        "namespace": "dcterms",
+        "dcterms:isVersionOf": "http://purl.org/dc/terms/BibliographicResource",
+        "fields": [
+          {
+            "name": "reference_pk",
+            "title": "Reference (Primary Key)",
+            "description": "A unique identifier for a dcterms:BibliographicResource.",
+            "notes": "The value in this field MAY be changed in aggregation to guarantee uniqueness.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/referenceID",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "referenceID",
+            "title": "Reference ID",
+            "description": "An identifier for a dcterms:BibliographicResource.",
+            "notes": "The value in this field MUST be preserved in aggregation. Recommended best practice is to use a globally unique identifier.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/referenceID"
+          },
+          {
+            "name": "referenceType",
+            "title": "Reference Type",
+            "description": "A category that best matches the nature of a dcterms:BibliographicResource.",
+            "notes": "Recommended best practice is to use a controlled vocabulary.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/referenceType"
+          },
+          {
+            "name": "bibliographicCitation",
+            "title": "Bibliographic Citation",
+            "description": "A bibliographic reference for a dcterms:BibliographicResource.",
+            "notes": "Recommended practice is to include sufficient bibliographic detail to identify the resource as unambiguously as possible. The intended usage of this term in Darwin Core is to provide the preferred way to cite the resource itself. Note that the intended usage of dcterms:references in Darwin Core, by contrast, is to point to the definitive source representation of the resource, if one is available.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dcterms",
+            "dcterms:isVersionOf": "http://purl.org/dc/terms/bibliographicCitation"
+          },
+          {
+            "name": "title",
+            "title": "Title",
+            "description": "A name given to a resource.",
+            "notes": "Typically, a dc:title will be a name by which the resource is formally known.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dcterms",
+            "dcterms:isVersionOf": "http://purl.org/dc/terms/title"
+          },
+          {
+            "name": "author",
+            "title": "Author",
+            "description": "A name of a dcterms:Agent primarily responsible for creating a dcterms:BibliographicResource.",
+            "notes": "",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dc",
+            "dcterms:isVersionOf": "http://purl.org/dc/elements/1.1/creator"
+          },
+          {
+            "name": "author_fk",
+            "title": "Author (Foreign Key)",
+            "description": "An identifier for a dcterms:Agent primarily responsible for making a dcterms:BibliographicResource.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/agentID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "issued",
+            "title": "Issued",
+            "description": "Date of formal issuance of a dcterms:BibliographicResource.",
+            "notes": "Recommended best practice is to use a date that conforms to ISO 8601-1:2019.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dcterms",
+            "dcterms:isVersionOf": "http://purl.org/dc/terms/issued"
+          }
+        ],
+        "primaryKey": "reference_pk",
+        "weakPrimaryKey": "referenceID",
+        "foreignKeys": [
+          {
+            "fields": "author_fk",
+            "predicate": "authored by",
+            "reference": {
+              "resource": "agent",
+              "fields": "agent_pk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "event-reference",
+      "path": "event-reference.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "identifier": "http://rs.tdwg.org/dwc-dp/1.0/event-reference",
+        "dcterms:isPartOf": "http://www.tdwg.org/standards/450",
+        "name": "event-reference",
+        "title": "Event Reference",
+        "description": "A dcterms:BibliographicResource related to a dwc:Event.",
+        "notes": "",
+        "examples": "",
+        "namespace": "",
+        "dcterms:isVersionOf": "http://example.com/term-pending//event-reference",
+        "fields": [
+          {
+            "name": "reference_fk",
+            "title": "Reference (Foreign Key)",
+            "description": "An identifier for a dcterms:BibliographicResource.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/referenceID",
+            "constraints": {
+              "required": false,
+              "unique": false
+            }
+          },
+          {
+            "name": "event_fk",
+            "title": "Event (Foreign Key)",
+            "description": "An identifier for a dwc:Event.",
+            "notes": "The value in this field MAY be changed in aggregation to preserve the relationship to the related primary key.",
+            "examples": "",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/eventID",
+            "constraints": {
+              "required": true,
+              "unique": false
+            }
+          },
+          {
+            "name": "relationshipType",
+            "title": "Relationship Type",
+            "description": "A relationship of a subject resource to a dcterms:BibliographicResource.",
+            "notes": "Recommended best practice is to use a controlled vocabulary.",
+            "examples": "`cited in`; `referenced`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/relationshipOfResource"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "reference_fk",
+            "predicate": "mentioned in",
+            "reference": {
+              "resource": "bibliographic-resource",
+              "fields": "reference_pk"
+            }
+          },
+          {
+            "fields": "event_fk",
+            "predicate": "mentioned",
+            "reference": {
+              "resource": "event",
+              "fields": "event_pk"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

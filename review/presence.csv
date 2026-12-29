@@ -1,0 +1,80 @@
+﻿source,name,records,plots,note,proposal,decision
+db,Alyssum pateri subsp. pateri,15,"D101 (1m), D102 (1m), D103 (1m), D126 (1m), D127 (+/1m), D130 (1m), D131 (1m), D133 (1), D134 (1m), D135 (+/+), D136 (+/+), D137 (+/+), D139 (1m), D148 (+), D149 (+)",not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Teucrium chamaedrys subsp. syspirense,6,"D102 (1m), D103 (1m), M93 (1m), M94 (1m), M97 (1m), M98 (1m)",not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Asyneuma limonifolium subsp. limonifolium,5,"M81 (1/1), M83 (1), M88 (+/1), M89 (+/1), M90 (1)",in 4 of these plots the thesis counts more species than it prints,keep,drop
+db,Asteraceae spec.,4,"M119 (1m), M120 (+), M122 (+), M123 (+)",in 4 of these plots the thesis counts more species than it prints; not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Astragalus microcephalus,2,"D126 (2a), D127 (2a)",,keep,drop
+db,Asyneuma limonifolium subsp. pestalozzae,2,"M80 (+), M82 (+)",in 2 of these plots the thesis counts more species than it prints,keep,drop
+db,Cerastium gnaphalodes,2,"D113 (1m), D97 (1m)",,keep,drop
+db,Cotoneaster nummularia,2,"D84 (a), M122 (r)",in 1 of these plots the thesis counts more species than it prints,keep,drop
+db,Gypsophila curvifolia,2,"D88 (a), M93 (a)",,keep,drop
+db,Hieracium pannosum,2,"D106 (a), M115 (a)",,keep,drop
+db,Hypericum kotschyanum,2,"D99 (+), M106 (+)",,keep,drop
+db,Morina persica,2,"D123 (a), D125 (a)",,keep,drop
+db,Phlomis capitata,2,"D137 (1m), M123 (a)",in 1 of these plots the thesis counts more species than it prints,keep,drop
+db,Pterocephalus pinardii,2,"D123 (a), M108 (a)",,keep,drop
+db,Silene odontopetala,2,"D92 (+), M77 (1)",,keep,drop
+db,Acantholimon kotschyi subsp. kotschyi,1,D137 (+),,keep,drop
+db,Alkanna cf. areolata var. areolata,1,D84 (+),not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Allium flavum subsp. tauricum var. tauricum,1,M104 (1m),not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Allium tauricola,1,M87 (+),"table 4-7 counts it, so table 4-1 left it out by mistake",keep,keep
+db,Anthemis cretica subsp. albida,1,M93 (r),not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Astragalus amoenus,1,D130 (+),,keep,drop
+db,Astragalus spec.,1,D129 (2a),in 1 of these plots the thesis counts more species than it prints; not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Carex tristis,1,M84 (1m),,keep,drop
+db,Centaurea carduiformis subsp. carduiformis var. carduiformis,1,D110 (a),,keep,drop
+db,Convolvulus compactus,1,M92 (a),,keep,drop
+db,Dianthus brevicaulis subsp. brevicaulis,1,M98 (r),,keep,drop
+db,Dianthus spec.,1,M104 (+),not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Ebenus laguroides var. cilicica,1,D123 (a),,keep,drop
+db,Gypsophila laricina,1,M137 (+),,keep,drop
+db,Helianthemum oelandicum subsp. canum,1,M96 (1),,keep,drop
+db,Hieracium filiferum,1,D114 (+),not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Hypericum crenulatum,1,D132 (a),,keep,drop
+db,Iberis simplex,1,M111 (a),,keep,drop
+db,Lamium garganicum subsp. reniforme,1,M79 (a),,keep,drop
+db,Marrubium cephalanthum,1,M140 (+),,keep,drop
+db,Marrubium cf. globosum,1,D129 (+),in 1 of these plots the thesis counts more species than it prints; not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Minuartia juniperina,1,M108 (a),,keep,drop
+db,Onosma roussaei,1,M109 (a),,keep,drop
+db,Orobanche coelestis,1,M134 (a),,keep,drop
+db,Oxyria digyna,1,M77 (a),,keep,drop
+db,Plantago maritima,1,M104 (1m),,keep,drop
+db,Polygala pruinosa subsp. megaptera,1,M115 (+),,keep,drop
+db,Rumex scutatus,1,M118 (a),,keep,drop
+db,Scrophularia rimarum,1,M79 (a),not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Scutellaria salviifolia,1,D138 (a),,keep,drop
+db,Sideritis phlomoides,1,D148 (a),,keep,drop
+db,Silene cf. marschallii s.l.,1,D111 (+),not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Silene nuncupanda,1,D135 (+),,keep,drop
+db,Sorbus spec.,1,M92 (a),not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Stipa holosericea,1,D120 (+),,keep,drop
+db,Stipa pulcherrima subsp. epilosa,1,M88 (+),in 1 of these plots the thesis counts more species than it prints; not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Tanacetum armenum,1,D139 (a),,keep,drop
+db,Teucrium montanum var. parnassicum,1,M104 (+),,keep,drop
+db,Trifolium pannonicum subsp. elongatum,1,M91 (a),not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Vavilovia formosa,1,M79 (a),not in the species list of the thesis (Appendix A) at all,keep,drop
+db,Verbascum cheiranthifolium var. cheiranthifolium,1,M92 (r),,keep,drop
+db,Veronica bombycina subsp. bolkardaghensis,1,D93 (1m),in 1 of these plots the thesis counts more species than it prints,keep,drop
+db,Vicia alpestris subsp. hypoleuca,1,M118 (a),,keep,drop
+thesis,Galium verum subsp. verum,10,"D101 (+), D106 (+), D107 (+), D111 (+), D112 (+), D84 (+), D86 (1m), M102 (+), M103 (+), M104 (+)",,keep,keep
+thesis,Acantholimon ulicinum subsp. ulicinum var. ulicinum,4,"M80 (+), M82 (+), M83 (+), M89 (+)",,keep,keep
+thesis,Elytrigia libanotica,4,"M115 (2b), M117 (2a), M118 (2a), M143 (1)",,keep,keep
+thesis,Elytrigia tauri,4,"D89 (+), M131 (+), M132 (1m), M133 (1m)",,keep,keep
+thesis,Festuca anatolica subsp. anatolica,4,"M132 (1), M133 (1), M134 (1), M135 (1)",,keep,keep
+thesis,Minuartia dianthifolia subsp. cataonica,4,"D137 (+), M119 (+), M121 (+), M123 (+)",,keep,keep
+thesis,Astragalus condensatus,2,"D124 (2b), D125 (2a)",,keep,keep
+thesis,Cyclotrichium origanifolium,2,"M77 (+), M79 (+)",,keep,keep
+thesis,Poa bulbosa agg.,2,"M82 (+), M88 (+)",,keep,keep
+thesis,Silene armena var. armena,2,"D128 (+), D136 (+)",,keep,keep
+thesis,Arenaria uninervia,1,M90 (+),,keep,keep
+thesis,Asperula stricta subsp. grandiflora,1,M79 (+),,keep,keep
+thesis,Crepis willdenowii,1,M80 (+),,keep,keep
+thesis,Draba bruniifolia subsp. heterocoma var. nana,1,M83 (+),,keep,keep
+thesis,Erigeron cilicicus,1,M89 (+),,keep,keep
+thesis,Galium cilicicum,1,M82 (+),,keep,keep
+thesis,Marrubium cephalanthum,1,D89 (1),,keep,keep
+thesis,Pedicularis cadmea,1,M80 (+),,keep,keep
+thesis,Prometheum aizoon,1,M90 (+),,keep,keep
+thesis,Silene caryophylloides subsp. stentoria,1,M116 (+),,keep,keep
+thesis,Silene fenzlii,1,M92 (+),,keep,keep

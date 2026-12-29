@@ -1,0 +1,62 @@
+﻿db_name,thesis_name,records,same_cover,plots,note,proposal,decision,records_in_other_plots,proposal_other_plots,decision_other_plots
+Acantholimon glumaceum,Acantholimon lycaonicum,20,20,D107 D123 D124 D128 D130 D131 D132 D133 D134 D135 D136 D142 ...,"p. 20: A. glumaceum only found below 2000 m, in Emli Boğazı",thesis,thesis,,,-
+Acantholimon lycaonicum,Acantholimon ulicinum subsp. ulicinum var. ulicinum,1,1,M86,,thesis,thesis,48,db,db
+Acantholimon ulicinum s.l.,Acantholimon lycaonicum,2,2,M91 M96,p. 21: subsp. lycaonicum is now its own species,thesis,thesis,20,db,db
+Allium cf. scorodoprasum subsp. rotundum,Allium scorodoprasum subsp. rotundum,1,1,M137,,thesis,thesis,3,db,db
+Arenaria acerosa,Minuartia erythrosepala var. erythrosepala,2,2,M130 M132,other genus; paired because both are left over in the same plots with the same cover,thesis,thesis,22,db,db
+Arenaria serpyllifolia,Minuartia meyeri,4,4,D100 D103 D98 D99,other genus; paired because both are left over in the same plots with the same cover,thesis,thesis,47,db,db
+Asperula stricta s.l.,Asperula stricta subsp. grandiflora,6,6,M136 M137 M138 M139 M143 M144,,thesis,thesis,,,-
+Asperula stricta subsp. latibracteata,Asperula stricta subsp. grandiflora,2,2,D89 D93,,thesis,thesis,2,db,db
+Asphodeline taurica,Asphodeline rigidifolia,1,1,D106,,thesis,thesis,22,db,db
+Astragalus plumosus var. akardaghicus,Astragalus plumosus var. plumosus,3,3,D138 D139 D140,,thesis,thesis,1,db,db
+Astragalus plumosus var. plumosus,Astragalus plumosus var. akardaghicus,19,13,D104 D105 D106 D107 M102 M103 M104 M91 M92 M94 M94 M95 ...,,thesis,thesis,,,-
+Astragalus spec. subsp. 2,Astragalus spec.,1,1,M122,,thesis,thesis,,,-
+Asyneuma limonifolium subsp. limonifolium,Asyneuma limonifolium subsp. pestalozzae,1,1,M87,,thesis,thesis,2,db,db
+Asyneuma lobelioides,Minuartia erythrosepala var. erythrosepala,3,3,M133 M134 M135,other genus; paired because both are left over in the same plots with the same cover,thesis,thesis,11,db,db
+Asyneuma virgatum subsp. cichoriiforme,Asyneuma limonifolium subsp. pestalozzae,11,10,D88 D89 D92 D93 D95 D96 D97 M108 M109 M110 M111,,thesis,thesis,18,db,db
+Aurinia spec.,Aurinia rupestris subsp. cyclocarpa,1,1,D140,,thesis,thesis,,,-
+Bromus tomentellus subsp. tomentellus,Bromus tomentellus,38,37,D100 D101 D102 D103 D104 D105 D106 D106 D107 D108 D109 D110 ...,table 4-7 and Appendix A have the DB's name,db,db,99,db,db
+Bromus tomentellus subsp. tomentellus,Bromus tomentellus subsp. nivalis,10,10,M77 M78 M80 M83 M84 M86 M87 M88 M89 M90,,thesis,thesis,,,-
+Centaurea reuterana var. phrygia,Centaurea pichleri subsp. extrarosularis,12,11,M115 M116 M117 M118 M123 M130 M131 M132 M133 M134 M135 M137,,thesis,thesis,,,-
+Centaurea virgata ?A?,Centaurea virgata “A”,4,4,D103 D130 M91 M99,,thesis,thesis,1,db,db
+Convolvulus cf. compactus,Convolvulus compactus,1,1,D147,,thesis,thesis,1,db,db
+Cotoneaster cf. nummularia,Cotoneaster nummularia,2,2,D106 D107,,thesis,thesis,,,-
+Draba bruniifolia,Draba bruniifolia subsp. heterocoma var. nana,2,2,M139 M143,,thesis,thesis,,,-
+Draba bruniifolia subsp. bruniifolia,Draba bruniifolia subsp. heterocoma var. nana,3,3,M131 M132 M134,,thesis,thesis,,,-
+Elytrigia spec.,Elytrigia tauri,2,2,M91 M96,,thesis,thesis,9,db,db
+Elytrigia tauri,Elytrigia libanotica,1,1,M116,,thesis,thesis,13,db,db
+Erodium cedrorum subsp. cedrorum,Erodium cedrorum s.l.,8,8,D138 D139 D140 D143 D144 D146 M121 M123,p. 21: the two subspecies were not kept apart,thesis,thesis,,,-
+Erodium cedrorum subsp. salmoneum,Erodium cedrorum s.l.,6,6,D103 D104 D123 D124 D88 M91,p. 21: the two subspecies were not kept apart,thesis,thesis,,,-
+Euphorbia herniariifolia,Euphorbia herniariifolia var. glaberrima,4,4,M136 M137 M139 M140,,thesis,thesis,1,db,db
+Euphorbia herniariifolia var. herniarifolia,Euphorbia herniariifolia var. glaberrima,9,9,D129 D133 D134 D135 D138 D139 D140 D147 M115,,thesis,thesis,1,db,db
+Festuca elwendiana,Festuca valesiaca,1,1,D86,,thesis,thesis,8,db,db
+Galium cilicicum,Galium incanum subsp. elatius,15,14,D125 D126 D127 D129 D132 D133 D134 D135 D136 D137 D145 M119 ...,,thesis,thesis,16,db,db
+Galium cilicicum,Galium verum subsp. verum,4,1,D142 D143 D144 D146,,thesis,thesis,,,-
+Galium incanum s.l.,Galium incanum subsp. elatius,6,6,M131 M132 M133 M134 M135 M96,,thesis,thesis,1,db,db
+Galium incanum subsp. centrale,Galium cilicicum,3,3,M77 M78 M79,,thesis,thesis,76,db,db
+Galium incanum subsp. elatius,Galium verum subsp. verum,3,3,D130 D131 D140,,thesis,thesis,16,db,db
+Helichrysum pallasii,Helichrysum plicatum subsp. plicatum,1,1,D100,,thesis,thesis,4,db,db
+Hieracium pilosella,Hieracium hoppeanum,6,6,M91 M93 M94 M96 M97 M98,,thesis,thesis,14,db,db
+Hypericum kotschyanum,Hypericum crenulatum,1,1,M144,,thesis,thesis,4,db,db
+Lamium garganicum subsp. pulchrum,Lamium garganicum subsp. reniforme,6,4,D113 D114 D115 D85 D85 D86,,thesis,thesis,1,db,db
+Leontodon oxylepis var. divaricatus,Leontodon oxylepis var. oxylepis,6,6,M91 M93 M94 M96 M97 M98,,thesis,thesis,,,-
+Marrubium cephalanthum,Marrubium globosum subsp. globosum,4,4,M115 M116 M117 M118,,thesis,thesis,2,db,db
+Marrubium globosum,Marrubium globosum subsp. globosum,8,8,M109 M92 M93 M94 M95 M97 M98 M99,,thesis,thesis,,,-
+Marrubium heterodon,Marrubium globosum subsp. globosum,8,8,D100 D101 D102 D103 D118 M102 M103 M104,,thesis,thesis,,,-
+Onosma nana,Onosma roussaei,4,4,M120 M121 M122 M123,,thesis,thesis,,,-
+Rosa cf. pulverulenta,Rosa pulverulenta,3,3,D101 D102 D137,,thesis,thesis,2,db,db
+Salvia absconditiflora,Salvia multicaulis,7,7,D123 D124 D130 M115 M116 M117 M118,,thesis,thesis,,,-
+Salvia argentea,Salvia microstegia,48,47,D100 D101 D102 D103 D104 D105 D106 D107 D108 D109 D110 D111 ...,p. 21: rosettes of both species united under S. microstegia,thesis,thesis,19,db,db
+Salvia multicaulis,Salvia absconditiflora,13,12,D103 D104 D106 D107 D110 D111 D112 M91 M91 M93 M94 M97 ...,,thesis,thesis,,,-
+Scorzonera cana s.l.,Scorzonera cana var. radicosa,4,4,D129 D93 D97 D99,,thesis,thesis,6,db,db
+Scutellaria orientalis s.l.,Scutellaria orientalis subsp. pinnatifida,5,5,M119 M120 M121 M122 M123,p. 22: all vouchers keyed out as subsp. pinnatifida,thesis,thesis,,,-
+Silene caryophylloides subsp. echinus,Silene caryophylloides subsp. stentoria,4,3,M114 M130 M134 M135,,thesis,thesis,,,-
+Silene nuncupanda,Silene armena var. armena,18,8,D100 D108 D109 D109 D110 D110 D111 D111 D123 D123 D148 D148 ...,,thesis,thesis,3,db,db
+Silene nuncupanda,Silene caryophylloides subsp. echinus,2,1,M84 M84,,thesis,thesis,,,-
+Stipa cf. holosericea,Stipa holosericea,3,3,D138 D139 D140,,thesis,thesis,4,db,db
+Taraxacum cf. pseudonigricans,Taraxacum assemanii,2,2,D98 D99,,thesis,thesis,,,-
+Teucrium chamaedrys subsp. syspirense,Teucrium chamaedrys s.l.,12,12,D100 D84 D85 D86 D87 D96 D97 M91 M92 M95 M96 M99,,thesis,thesis,21,db,db
+Teucrium chamaedrys subsp. tauricola,Teucrium chamaedrys s.l.,18,18,D104 D105 D106 D107 D123 D124 D125 D126 D127 D129 D130 D131 ...,,thesis,thesis,1,db,db
+Teucrium polium,Teucrium polium s.l.,7,7,D123 D126 D129 D138 D147 D148 D149,,thesis,thesis,13,db,db
+Thymus sipyleus subsp. sipyleus var. davisianus,Thymus sipyleus subsp. sipyleus var. sipyleus,52,52,D101 D102 D103 D104 D105 D106 D107 D108 D109 D110 D111 D112 ...,the text on p. 45 still says var. davisianus,thesis,thesis,98,db,db
+Veronica thymoides subsp. hasandaghensis,Veronica thymoides subsp. pseudocinerea,3,3,M119 M120 M121,,thesis,thesis,,,-
