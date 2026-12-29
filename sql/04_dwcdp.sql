@@ -150,7 +150,7 @@ FROM sheet, unnest(images) WITH ORDINALITY i(image, n)
 UNION ALL
 SELECT 'PHOTO-' || photo, address, 'StillImage', m.title,
   CASE WHEN thesis_photo = 'cover' THEN 'Cover photo of the thesis: ' ELSE 'Photo ' || thesis_photo || ' of the thesis: ' END || thesis_caption, taken,
-  CASE WHEN original_file IS NULL THEN 'Taken from the PDF of the thesis' ELSE 'Colour slide, scanned and reduced to 2,000 pixels' END,
+  CASE WHEN original_file IS NULL THEN 'Taken from the PDF of the thesis' ELSE 'Colour slide, scanned' END,
   address, 'image/jpeg', width, height, 'SHA-256', sha256, 'https://github.com/mdoering/data-pontaurus/tree/main/photos',
   'Markus Döring', license, m.comments
 FROM photo JOIN photo_match m USING (photo), LATERAL (SELECT 'https://raw.githubusercontent.com/mdoering/data-pontaurus/main/photos/' || file AS address) a;

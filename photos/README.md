@@ -1,6 +1,6 @@
 # Photos of the relevés
 
-52 photos from summer 1999 that show a relevé, or may show one. Fifty are scanned colour slides by Markus Döring. The other two are taken from his
+52 photos taken by Markus Döring in summer 1999 that show a relevé, or may show one. Fifty are scanned colour slides. The other two are taken from his
 thesis, because no slide was found for them.
 
 - [`photos.csv`](photos.csv): one row per photo, with its origin, licence, size, checksum, and the caption if the thesis printed it
@@ -32,7 +32,7 @@ and M141 have a picture number but no photo here.
 
 ## Files
 
-The slides were scanned at 3350 × 2250 pixels and reduced to 2,000 pixels for this folder. The metadata inside the files was removed, as its dates
-were wrong. Slides with recognisable people were left out.
+The scans are the original files, 3350 × 2250 pixels and unchanged. The date inside them, 23 May 1999, is a placeholder and not the day the photo was taken;
+use `taken` instead. The two photos from the thesis are as they are in its PDF, 425 × 283 pixels. Slides with recognisable people were left out.
 
 Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Markus Döring. `thesis-4-5.jpg` and `thesis-4-9.jpg` are in the public domain, like the thesis.

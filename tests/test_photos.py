@@ -2,6 +2,8 @@ import csv
 import hashlib
 from collections import defaultdict
 
+from PIL import Image
+
 from pontaurus.pdf import ROOT
 from pontaurus.survey import photo_plots, photos
 
@@ -21,10 +23,12 @@ def test_list_and_folder_hold_the_same_images():
         assert hashlib.sha256((FOLDER / p["file"]).read_bytes()).hexdigest() == p["sha256"], p["file"]
 
 
-def test_images_carry_no_hidden_metadata():
-    for f in FOLDER.glob("*.jpg"):
-        head = f.read_bytes()[:20000]
-        assert b"Exif\0" not in head and b"ns.adobe.com/xap" not in head and b"Photoshop 3.0" not in head, f.name
+def test_slides_are_the_full_scans():
+    for p in photos():
+        with Image.open(FOLDER / p["file"]) as image:
+            assert image.size == (int(p["width"]), int(p["height"])), p["file"]
+        if p["original_file"]:
+            assert sorted(image.size) == [2250, 3350], p["file"]
 
 
 def test_every_photo_has_a_plot_and_a_reason():
