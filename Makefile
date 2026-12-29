@@ -1,6 +1,7 @@
 # make          the package from an empty database; stops while decisions are missing in review/
 # make review   load the sources and refresh the conflict lists; decisions already made are kept
 # make check    tests, and the extracted tables against other figures of the thesis
+# make site     the website in _site/, as GitHub publishes it after a push
 PG ?= -h localhost
 DB ?= pontaurus
 PACKAGE ?= package
@@ -23,4 +24,7 @@ check:
 	uv run pytest -q
 	$(PY) pontaurus.checks
 
-.PHONY: package review load check
+site:
+	$(PY) pontaurus.site _site
+
+.PHONY: package review load check site

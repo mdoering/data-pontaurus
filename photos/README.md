@@ -6,7 +6,8 @@ thesis, because no slide was found for them.
 - [`photos.csv`](photos.csv): one row per photo, with its origin, licence, size, checksum, and the caption if the thesis printed it
 - [`plots.csv`](plots.csv): one row per photo and relevé, with the certainty and the reason
 
-The data package links the same photos in `media` and `event-media`.
+The [website](https://mdoering.github.io/data-pontaurus/photos/) shows all of them. The data package links the same photos in `media` and `event-media`, at addresses like
+`https://mdoering.github.io/data-pontaurus/photos/Dia_00326.jpg`.
 
 ## How sure the matches are
 
@@ -32,7 +33,7 @@ and M141 have a picture number but no photo here.
 
 ## Files
 
-The scans are the original files, 3350 × 2250 pixels and unchanged. The date inside them, 23 May 1999, is a placeholder and not the day the photo was taken;
+The scans are the original files, 3350 × 2250 pixels and unchanged, here and on the website. Only the overview page uses smaller previews. The date inside them, 23 May 1999, is a placeholder and not the day the photo was taken;
 use `taken` instead. The two photos from the thesis are as they are in its PDF, 425 × 283 pixels. Slides with recognisable people were left out.
 
 Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Markus Döring. `thesis-4-5.jpg` and `thesis-4-9.jpg` are in the public domain, like the thesis.

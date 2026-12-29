@@ -1,0 +1,39 @@
+# Publishes the photos, their overview and the thesis at https://mdoering.github.io/data-pontaurus/
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/pages.yml", "site/**", "pontaurus/site.py", "photos/**", "publication/**", "package/**", "uv.lock"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run pytest -q tests/test_photos.py tests/test_site.py
+      - run: uv run python -m pontaurus.site _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

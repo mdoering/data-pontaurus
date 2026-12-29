@@ -151,9 +151,9 @@ UNION ALL
 SELECT 'PHOTO-' || photo, address, 'StillImage', m.title,
   CASE WHEN thesis_photo = 'cover' THEN 'Cover photo of the thesis: ' ELSE 'Photo ' || thesis_photo || ' of the thesis: ' END || thesis_caption, taken,
   CASE WHEN original_file IS NULL THEN 'Taken from the PDF of the thesis' ELSE 'Colour slide, scanned' END,
-  address, 'image/jpeg', width, height, 'SHA-256', sha256, 'https://github.com/mdoering/data-pontaurus/tree/main/photos',
+  address, 'image/jpeg', width, height, 'SHA-256', sha256, 'https://mdoering.github.io/data-pontaurus/photos/#' || photo,
   'Markus Döring', license, m.comments
-FROM photo JOIN photo_match m USING (photo), LATERAL (SELECT 'https://raw.githubusercontent.com/mdoering/data-pontaurus/main/photos/' || file AS address) a;
+FROM photo JOIN photo_match m USING (photo), LATERAL (SELECT 'https://mdoering.github.io/data-pontaurus/photos/' || file AS address) a;
 
 CREATE VIEW event_media AS
 SELECT 'PHOTO-' || photo AS media_fk, event_id AS event_fk FROM photo_plot JOIN survey.event ON number = plot;

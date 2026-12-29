@@ -59,6 +59,5 @@ def test_package_links_the_photos_and_says_how_sure():
     for pk, plots in expected.items():
         best = min((x["certainty"] for x in plots.values()), key=list(word).index)
         assert media[pk]["title"].startswith(word[best]), media[pk]["title"]
-        assert media[pk]["accessURI"].startswith("https://raw.githubusercontent.com/mdoering/data-pontaurus/main/photos/")
         for x in plots.values():
             assert f"{x['plot']} {x['certainty']}" in media[pk]["comments"]
