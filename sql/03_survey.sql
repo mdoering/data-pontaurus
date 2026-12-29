@@ -87,6 +87,15 @@ CREATE TABLE sheet (                   -- specimens found in the online herbariu
   images        text[] NOT NULL
 );
 
+CREATE TABLE determination (           -- later identifications on these sheets, from db/bgbm-determinations.csv
+  position      int PRIMARY KEY,       -- the last one of a specimen is accepted
+  field_number  text NOT NULL REFERENCES sheet,
+  name          text NOT NULL REFERENCES taxon,
+  identified_by text NOT NULL,
+  date          text,                  -- as precise as on the sheet
+  remarks       text
+);
+
 CREATE TABLE unpublished (             -- source records left out, and why
   source text NOT NULL, id text NOT NULL, plot text, value text, reason text NOT NULL,
   PRIMARY KEY (source, id)

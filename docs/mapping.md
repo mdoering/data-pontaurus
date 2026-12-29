@@ -32,6 +32,10 @@ The mapping itself is [`sql/04_dwcdp.sql`](../sql/04_dwcdp.sql), one view per ta
   Berlin uses; it is not in the package.
 - **Several names:** one identification per occurrence is accepted. The other names in the sources, and the determination of a specimen where it
   differs, are identifications with `isAcceptedIdentification` = `false`.
+- **Later identifications** on the sheets in Berlin are further identifications of the same specimen, with their own `identifiedBy` and
+  `dateIdentified`. The last one is accepted. The one from the survey keeps its identifier and verifier and says what came later. This changes the
+  name of 83 and 108 (*Gagea uliginosa* to *G. bithynica*) and 860 (*Scorzonera rigida* to *S. pygmaea*), and confirms 201 and 1231. Other records of these
+  species keep their names. Life form, chorotype and diagnostic value of the renamed ones are still those of the older name, and say so.
 - **Uncertain names:** `scientificName` holds what is certain, for example the genus for "Allium cf. scorodoprasum". The full text is in
   `verbatimIdentification`, the qualifier in `taxonFormula`, and the named taxon in `identification-taxon`.
 - **Verifiers** are from `specimen.confirmed_by`: Scholz for the grasses, Parolly for all others. They stand for the name the specimen has in the

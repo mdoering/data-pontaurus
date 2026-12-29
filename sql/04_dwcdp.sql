@@ -135,30 +135,43 @@ FROM sheet, unnest(images) WITH ORDINALITY i(image, n);
 CREATE VIEW material_media AS
 SELECT m.media_pk AS media_fk, 'SP-' || field_number AS "materialEntity_fk" FROM sheet JOIN dwcdp.media m ON m."furtherInformationURL" = sheet.url;
 
+-- The last identification on the sheet of a specimen, and how it relates to the name in the survey.
+CREATE VIEW latest AS
+SELECT DISTINCT ON (field_number) field_number, d.name, o.occurrence_id, o.name AS former, d.name <> o.name AS renamed,
+  CASE WHEN d.name <> o.name THEN 'Later redetermined as ' || d.name || '.' ELSE 'Later confirmed.' END AS remark
+FROM determination d JOIN specimen s USING (field_number) JOIN survey.occurrence o USING (occurrence_id) ORDER BY field_number, position DESC;
+
 -- One accepted name per occurrence; other names of the sources and of the specimens are kept as not accepted.
+-- Later identifications come on top: the last one is accepted, and the name of the survey stays as the older one.
 CREATE VIEW names AS
 WITH own AS (SELECT *, row_number() OVER (PARTITION BY occurrence_id ORDER BY specimen_id) AS n FROM specimen),
-compared AS (SELECT occurrence_id, string_agg(field_number, ', ' ORDER BY field_number) AS numbers FROM compared_specimen GROUP BY 1)
-SELECT o.occurrence_id || ':id' AS id, o.occurrence_id, own.field_number, o.name, true AS accepted, e.agent_id AS by,
+compared AS (SELECT c.occurrence_id, string_agg(field_number || CASE WHEN renamed THEN ' (later redetermined as ' || l.name || ')' ELSE '' END, ', ' ORDER BY field_number) AS numbers
+  FROM compared_specimen c LEFT JOIN latest l USING (field_number) GROUP BY 1)
+SELECT o.occurrence_id || ':id' AS id, o.occurrence_id, own.field_number, o.name, l.field_number IS NULL AS accepted, e.agent_id AS by, NULL AS by_name, NULL AS date,
   CASE WHEN own.name = o.name THEN own.confirmed_by END AS confirmed_by,
-  CASE WHEN numbers IS NOT NULL THEN 'Identified with the help of specimen ' || numbers || ', collected elsewhere during the survey.' END AS remark
+  nullif(concat_ws(' ', CASE WHEN numbers IS NOT NULL THEN 'Identified with the help of specimen ' || numbers || ', collected elsewhere during the survey.' END, l.remark), '') AS remark
 FROM survey.occurrence o JOIN survey.event e USING (event_id)
 LEFT JOIN own ON own.occurrence_id = o.occurrence_id AND own.n = 1 LEFT JOIN compared c ON c.occurrence_id = o.occurrence_id
+LEFT JOIN latest l ON l.field_number = own.field_number
 UNION ALL
-SELECT 'SP-' || field_number || ':id', NULL, field_number, o.name, true, 'AG-DOERING', CASE WHEN own.name = o.name THEN confirmed_by END, NULL
-FROM own JOIN survey.occurrence o USING (occurrence_id) WHERE n > 1
+SELECT 'SP-' || field_number || ':id', NULL, field_number, o.name, l.field_number IS NULL, 'AG-DOERING', NULL, NULL, CASE WHEN own.name = o.name THEN confirmed_by END, l.remark
+FROM own JOIN survey.occurrence o USING (occurrence_id) LEFT JOIN latest l USING (field_number) WHERE n > 1
 UNION ALL
-SELECT occurrence_id || ':id:' || row_number() OVER (PARTITION BY occurrence_id ORDER BY f.name), occurrence_id, NULL, f.name, false, e.agent_id, NULL,
+SELECT 'SP-' || field_number || ':id:later-' || row_number() OVER w, CASE WHEN n = 1 THEN occurrence_id END, field_number, d.name,
+  row_number() OVER w = count(*) OVER (PARTITION BY field_number), NULL, identified_by, date, NULL, remarks
+FROM determination d JOIN own USING (field_number) WINDOW w AS (PARTITION BY field_number ORDER BY position)
+UNION ALL
+SELECT occurrence_id || ':id:' || row_number() OVER (PARTITION BY occurrence_id ORDER BY f.name), occurrence_id, NULL, f.name, false, e.agent_id, NULL, NULL, NULL,
   CASE f.source WHEN 'db' THEN 'Name in the project database.' ELSE 'Name in the thesis.' END
 FROM former_name f JOIN survey.occurrence USING (occurrence_id) JOIN survey.event e USING (event_id)
 UNION ALL
-SELECT 'SP-' || s.field_number || ':id:db', NULL, s.field_number, s.name, false, 'AG-DOERING', confirmed_by, 'Name of the specimen in the project database.'
+SELECT 'SP-' || s.field_number || ':id:db', NULL, s.field_number, s.name, false, 'AG-DOERING', NULL, NULL, confirmed_by, 'Name of the specimen in the project database.'
 FROM specimen s JOIN survey.occurrence o USING (occurrence_id) WHERE s.name <> o.name AND s.name !~ '^noch unbestimmt';
 
 CREATE VIEW identification AS
 SELECT id AS identification_pk, CASE WHEN field_number IS NOT NULL THEN 'SP-' || field_number END AS "materialEntity_fk",
   occurrence_id AS occurrence_fk, n.name AS "verbatimIdentification", accepted AS "isAcceptedIdentification", formula AS "taxonFormula",
-  by AS "identifiedBy_fk", nullif(concat_ws(' ', upper(left(t.remarks, 1)) || substr(t.remarks, 2) || '.', remark), '') AS "identificationRemarks",
+  by_name AS "identifiedBy", by AS "identifiedBy_fk", date AS "dateIdentified", nullif(concat_ws(' ', upper(left(t.remarks, 1)) || substr(t.remarks, 2) || '.', remark), '') AS "identificationRemarks",
   scientific_name AS "scientificName", authorship AS "scientificNameAuthorship", rank AS "taxonRank",
   kingdom, phylum, class, "order", family, genus, specific_epithet AS "specificEpithet", infraspecific_epithet AS "infraspecificEpithet",
   'ICN' AS "nomenclaturalCode"
@@ -191,9 +204,11 @@ FROM survey.event e, LATERAL (VALUES
 WHERE value IS NOT NULL;
 
 CREATE VIEW occurrence_assertion AS
-SELECT occurrence_id || ':' || key AS "assertionID", occurrence_id AS occurrence_fk, type AS "assertionType", value AS "assertionValue",
-  'AG-DOERING' AS "assertionBy_fk", 'P-SPECIES-TRAITS' AS "assertionProtocol_fk", CASE WHEN s.name IS NOT NULL THEN 'Döring, M. (2001), Appendix A' END AS "assertionReferences", remark AS "assertionRemarks"
-FROM survey.occurrence o JOIN survey.event e USING (event_id) JOIN taxon t USING (name) LEFT JOIN thesis.species s ON s.name = t.name, LATERAL (VALUES
+SELECT o.occurrence_id || ':' || key AS "assertionID", o.occurrence_id AS occurrence_fk, type AS "assertionType", value AS "assertionValue",
+  'AG-DOERING' AS "assertionBy_fk", 'P-SPECIES-TRAITS' AS "assertionProtocol_fk", CASE WHEN s.name IS NOT NULL THEN 'Döring, M. (2001), Appendix A' END AS "assertionReferences",
+  nullif(concat_ws(' ', a.remark, 'Given for ' || l.former || ', the name before the redetermination.'), '') AS "assertionRemarks"
+FROM survey.occurrence o JOIN survey.event e USING (event_id) JOIN taxon t USING (name) LEFT JOIN thesis.species s ON s.name = t.name
+LEFT JOIN latest l ON l.occurrence_id = o.occurrence_id AND l.renamed, LATERAL (VALUES
   ('life-form', 'life form', t.life_form, NULL),
   ('chorotype', 'chorotype', chorotype(t.chorotype), 'Written as ' || t.chorotype || ' in the source.'),
   ('diagnostic', 'diagnostic value', CASE WHEN veg_table IS NOT NULL THEN diagnostic(t.diagnostic) END, 'Written as ' || t.diagnostic || ' in the source.')

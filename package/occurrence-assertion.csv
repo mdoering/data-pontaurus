@@ -21300,8 +21300,8 @@ urn:catalog:BGBM:Pontaurus:1078:life-form,urn:catalog:BGBM:Pontaurus:1078,life f
 urn:catalog:BGBM:Pontaurus:1079:chorotype,urn:catalog:BGBM:Pontaurus:1079,chorotype,Endemic Anatolia,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",Written as End A in the source.
 urn:catalog:BGBM:Pontaurus:1079:diagnostic,urn:catalog:BGBM:Pontaurus:1079,diagnostic value,diagnostic species of Heldreichietea (transgressive),AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A","Written as Heldreichietea, transgr. in the source."
 urn:catalog:BGBM:Pontaurus:1079:life-form,urn:catalog:BGBM:Pontaurus:1079,life form,Ch pulv,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",
-urn:catalog:BGBM:Pontaurus:108:chorotype,urn:catalog:BGBM:Pontaurus:108,chorotype,Irano-Anatolian,AG-DOERING,P-SPECIES-TRAITS,,Written as IA in the source.
-urn:catalog:BGBM:Pontaurus:108:life-form,urn:catalog:BGBM:Pontaurus:108,life form,G,AG-DOERING,P-SPECIES-TRAITS,,
+urn:catalog:BGBM:Pontaurus:108:chorotype,urn:catalog:BGBM:Pontaurus:108,chorotype,Irano-Anatolian,AG-DOERING,P-SPECIES-TRAITS,,"Written as IA in the source. Given for Gagea uliginosa, the name before the redetermination."
+urn:catalog:BGBM:Pontaurus:108:life-form,urn:catalog:BGBM:Pontaurus:108,life form,G,AG-DOERING,P-SPECIES-TRAITS,,"Given for Gagea uliginosa, the name before the redetermination."
 urn:catalog:BGBM:Pontaurus:1080:chorotype,urn:catalog:BGBM:Pontaurus:1080,chorotype,Euro-Siberian / Irano-Anatolian / Mediterranean,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",Written as ES / IA / Med in the source.
 urn:catalog:BGBM:Pontaurus:1080:diagnostic,urn:catalog:BGBM:Pontaurus:1080,diagnostic value,indicator of fine soil,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",Written as Feinerdezeiger in the source.
 urn:catalog:BGBM:Pontaurus:1080:life-form,urn:catalog:BGBM:Pontaurus:1080,life form,H ros,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",
@@ -23795,9 +23795,9 @@ urn:catalog:BGBM:Pontaurus:85b:chorotype,urn:catalog:BGBM:Pontaurus:85b,chorotyp
 urn:catalog:BGBM:Pontaurus:85b:life-form,urn:catalog:BGBM:Pontaurus:85b,life form,G,AG-DOERING,P-SPECIES-TRAITS,,
 urn:catalog:BGBM:Pontaurus:86:chorotype,urn:catalog:BGBM:Pontaurus:86,chorotype,Endemic Anatolia,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",Written as End A in the source.
 urn:catalog:BGBM:Pontaurus:86:life-form,urn:catalog:BGBM:Pontaurus:86,life form,Ch suffr rept,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",
-urn:catalog:BGBM:Pontaurus:860:chorotype,urn:catalog:BGBM:Pontaurus:860,chorotype,Irano-Anatolian,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",Written as IA in the source.
-urn:catalog:BGBM:Pontaurus:860:diagnostic,urn:catalog:BGBM:Pontaurus:860,diagnostic value,diagnostic species of Drabo-Androsacetalia,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",Written as Drabo-Androsacetalia in the source.
-urn:catalog:BGBM:Pontaurus:860:life-form,urn:catalog:BGBM:Pontaurus:860,life form,H ros,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",
+urn:catalog:BGBM:Pontaurus:860:chorotype,urn:catalog:BGBM:Pontaurus:860,chorotype,Irano-Anatolian,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A","Written as IA in the source. Given for Scorzonera rigida, the name before the redetermination."
+urn:catalog:BGBM:Pontaurus:860:diagnostic,urn:catalog:BGBM:Pontaurus:860,diagnostic value,diagnostic species of Drabo-Androsacetalia,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A","Written as Drabo-Androsacetalia in the source. Given for Scorzonera rigida, the name before the redetermination."
+urn:catalog:BGBM:Pontaurus:860:life-form,urn:catalog:BGBM:Pontaurus:860,life form,H ros,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A","Given for Scorzonera rigida, the name before the redetermination."
 urn:catalog:BGBM:Pontaurus:860x88:chorotype,urn:catalog:BGBM:Pontaurus:860x88,chorotype,Irano-Anatolian,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",Written as IA in the source.
 urn:catalog:BGBM:Pontaurus:860x88:diagnostic,urn:catalog:BGBM:Pontaurus:860x88,diagnostic value,diagnostic species of Drabo-Androsacetalia,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",Written as Drabo-Androsacetalia in the source.
 urn:catalog:BGBM:Pontaurus:860x88:life-form,urn:catalog:BGBM:Pontaurus:860x88,life form,H ros,AG-DOERING,P-SPECIES-TRAITS,"Döring, M. (2001), Appendix A",

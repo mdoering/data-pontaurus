@@ -251,7 +251,7 @@ def load_header_decisions():
 
 # ---------------------------------------------------------------- taxa
 
-def taxa(con, used):
+def taxa(con, used, authors):
     legacy = {}
     for r in rows(con, """SELECT trim(name_excl_authors) name, trim(authorteam) author, trim(t.chorotype) chorotype, family_fk,
                             nullif(trim(l.abbreviation), 'Unknown') life_form
@@ -272,7 +272,7 @@ def taxa(con, used):
             of_genus.setdefault(g, family)
 
     def author(name):
-        return (thesis.get(name) or {}).get("authorship") or (legacy.get(name) or {}).get("author") or None
+        return (thesis.get(name) or {}).get("authorship") or (legacy.get(name) or {}).get("author") or authors.get(name)
 
     taxon, named = [], []
     for name in sorted(used):
@@ -307,6 +307,12 @@ def sheets():
     """The specimens found with images in the online herbarium of Berlin."""
     with (ROOT / "db/bgbm-sheets.csv").open(encoding="utf-8", newline="") as f:
         return [{**r, "gbif_key": int(r["gbif_key"]), "images": r["images"].split(" | ")} for r in csv.DictReader(f)]
+
+
+def determinations():
+    """Later identifications on the Berlin sheets, oldest first for each specimen."""
+    with (ROOT / "db/bgbm-determinations.csv").open(encoding="utf-8", newline="") as f:
+        return [{k: v or None for k, v in r.items()} for r in csv.DictReader(f)]
 
 
 def slug(name):
@@ -348,8 +354,9 @@ def build(con):
         compared += [dict(occurrence_id=oid, field_number=f)
                      for f in sorted({cited[i][0] for i in ids if i in cited and not cited[i][1]})]
 
-    used = {x["name"] for x in occurrence + former + specimen}
-    taxon, named = taxa(con, used)
+    later = determinations()
+    used = {x["name"] for x in occurrence + former + specimen + later}
+    taxon, named = taxa(con, used, {d["name"]: d["authorship"] for d in later})
     con.execute((ROOT / "sql/03_survey.sql").read_text())
     insert(con, "agent", (dict(zip(("agent_id", "name", "prefix", "remarks"), a)) for a in AGENTS))
     insert(con, "taxon", taxon)
@@ -360,6 +367,7 @@ def build(con):
     insert(con, "specimen", specimen)
     insert(con, "compared_specimen", compared)
     insert(con, "sheet", sheets())
+    insert(con, "determination", ({k: v for k, v in d.items() if k != "authorship"} | {"position": i} for i, d in enumerate(later, 1)))
     empty = rows(con, """SELECT locality_abrev number, locality FROM legacy.locality
                          WHERE locality_abrev NOT IN (SELECT number FROM survey.event)""")
     records.unpublished += [("locality", r["number"], r["number"], places.repair(r["locality"]), "no species records and no specimens")
@@ -370,7 +378,7 @@ def build(con):
 def main():
     with connect() as con:
         build(con)
-        for t in ("event", "occurrence", "former_name", "specimen", "compared_specimen", "sheet", "taxon", "unpublished"):
+        for t in ("event", "occurrence", "former_name", "specimen", "compared_specimen", "sheet", "determination", "taxon", "unpublished"):
             print(f"survey.{t:18}", con.execute(f"SELECT count(*) FROM survey.{t}").fetchone()[0])
 
 

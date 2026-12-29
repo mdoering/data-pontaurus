@@ -26,6 +26,7 @@ sources, the scripts that merge them in Postgres, and the resulting data package
 | `db/pontaurus_pg.sql` | Project database, 2009 dump | 300 relevés (D and M), 9,503 records, 1,534 specimens |
 | `db/pontaurus_mysql2009-04.sql` | The same as a MySQL dump | the same rows |
 | `db/bgbm-sheets.csv` | Specimens found in the [online herbarium of Berlin](https://herbarium.bgbm.org), December 2026 | 63 specimens, links to 82 images |
+| `db/bgbm-determinations.csv` | Later identifications, read from the images of these sheets | 5 specimens |
 | `publication/PonTaurusDIN_A4scr.pdf` | Döring's diploma thesis, 2001 (German) | vegetation tables 4-1 to 4-4, species list, syntaxa |
 | `publication/PonTaurusDIN_A3scr.pdf` | Its large tables | vegetation tables 4-5 and 4-6 |
 
@@ -104,7 +105,7 @@ A full set is in the herbarium of the Botanic Garden and Botanical Museum Berlin
 the other specimens.
 
 Berlin has put 63 of the specimens online with images, and the package links to them. More may follow, as the herbarium is still being digitised.
-The names there can be newer than the ones here.
+Five of these sheets carry a later identification. Both are published: the later one is accepted, and the one of the survey is kept as the older one.
 
 ## Licence
 
