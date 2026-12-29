@@ -30,10 +30,22 @@ footer { padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--edge); color:
 .links { display: grid; gap: 1.6rem; align-content: start; margin: 0.6rem 0 0; padding: 0; list-style: none; }
 .links p { margin-top: 0.2rem; }
 
-/* Photo page */
+/* Sites */
 .head { display: grid; gap: 1rem; max-width: 40rem; padding-block: 2rem 1rem; }
-.group { padding-block: 2rem 2.5rem; border-top: 1px solid var(--edge); }
-.group > p { color: var(--quiet); max-width: 40rem; }
+.map { margin: 0.5rem 0 2rem; }
+.map div { overflow-x: auto; border-radius: 0.3rem; }
+.map svg { display: block; width: 100%; min-width: 52rem; height: auto; }
+.map figcaption { margin-top: 0.6rem; max-width: 60rem; color: var(--quiet); font-size: 0.78rem; }
+.map text { font-size: 15px; fill: var(--ink); paint-order: stroke; stroke: rgb(255 255 255 / 0.85); stroke-width: 3.5px; stroke-linejoin: round; }
+.map .town { font-size: 12.5px; fill: var(--quiet); }
+.map .town circle { fill: var(--quiet); }
+.map .sea { font-size: 14px; font-style: italic; fill: #47687d; stroke: none; }
+.map a circle { fill: var(--sky); fill-opacity: 0.85; stroke: #fff; stroke-width: 1.5px; }
+.map a .single { fill: #fff; stroke: var(--sky); stroke-width: 2.5px; }
+.map a:hover text, .map a:focus-visible text { text-decoration: underline; }
+.about { display: grid; gap: 1rem; max-width: 40rem; padding-bottom: 2.5rem; }
+.group { scroll-margin-top: 0; padding-block: 2rem 2.5rem; border-top: 1px solid var(--edge); }
+.group > p { margin-top: 0.2rem; color: var(--quiet); max-width: 40rem; }
 .table { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.25rem 2rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .photo { min-width: 0; scroll-margin-top: 1rem; }
 .photo:target .frame { outline: 3px solid var(--sky); outline-offset: 4px; }

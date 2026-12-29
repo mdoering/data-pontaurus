@@ -3,7 +3,7 @@
 Vegetation survey data from the high mountains of the Taurus in southern Türkiye, published as a
 [Darwin Core Data Package](https://dwc.tdwg.org/dp/) (DwC-DP 1.0).
 
-**Website:** <https://mdoering.github.io/data-pontaurus/>, with an introduction, the photos and the thesis.
+**Website:** <https://mdoering.github.io/data-pontaurus/>, with an introduction, a map of the sites, the photos and the thesis.
 
 In summer 1999 Markus Döring, Darko Tolimir and Gerald Parolly spent three months in Türkiye recording dwarf-shrub,
 grassland and thorn-cushion communities of the subalpine and alpine belts. This repository holds the original
@@ -12,7 +12,7 @@ sources, the scripts that merge them in Postgres, and the resulting data package
 - **321 relevés** (Braun-Blanquet plots) with cover-abundance values for every vascular plant, 9,813 records
 - site data: elevation, aspect, inclination, bedrock, plot size, cover of vegetation, stones and boulders
 - the plant communities the relevés were assigned to
-- **52 photos** of 1999, linked to the relevés they show or may show: [overview](https://mdoering.github.io/data-pontaurus/photos/) and [list](photos/README.md)
+- **52 photos** of 1999, linked to the relevés they show or may show: [overview](https://mdoering.github.io/data-pontaurus/sites/) and [list](photos/README.md)
 - **1,534 herbarium specimens**, linked to the relevé they were collected in; 59 more places have specimens only
 
 ## Status
@@ -75,6 +75,7 @@ make site     # the website, in _site/
 
 The website is made from `site/`, `photos/`, `publication/` and `package/` by `pontaurus/site.py`. After a push to `main`, GitHub builds and publishes it
 ([workflow](.github/workflows/pages.yml)). The data package links to the photos there, so their addresses must not change.
+The base map `site/relief.jpg` was drawn once with `pontaurus/relief.py`.
 
 To validate the package, use GBIF's [dwc-dp-analyser](https://github.com/gbif/dwc-dp-analyser).
 
@@ -124,6 +125,8 @@ Five of these sheets carry a later identification. Both are published: the later
 - **Photos** (`photos/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the two from the thesis are in the public domain, like the thesis
 - **Images** of herbarium sheets are only linked. They belong to the Botanic Garden and Botanical Museum Berlin, which states CC BY-NC-SA 4.0
   in its image manifests and CC BY-SA 3.0 on GBIF
+- **Base map** (`site/relief.jpg`): elevation from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM and GMTED2010 courtesy of the U.S. Geological Survey, ETOPO1 courtesy
+  of NOAA); coast, lakes and borders from [Natural Earth](https://www.naturalearthdata.com/)
 - **Table schemas** (`schemas/`): from [tdwg/dwc](https://github.com/tdwg/dwc), CC BY 4.0
 - **Thesis** (`publication/`): released into the public domain by its author
 

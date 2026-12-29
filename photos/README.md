@@ -6,7 +6,7 @@ thesis, because no slide was found for them.
 - [`photos.csv`](photos.csv): one row per photo, with its origin, licence, size, checksum, and the caption if the thesis printed it
 - [`plots.csv`](plots.csv): one row per photo and relevé, with the certainty and the reason
 
-The [website](https://mdoering.github.io/data-pontaurus/photos/) shows all of them. The data package links the same photos in `media` and `event-media`, at addresses like
+The [website](https://mdoering.github.io/data-pontaurus/sites/) shows all of them, sorted by mountain. The data package links the same photos in `media` and `event-media`, at addresses like
 `https://mdoering.github.io/data-pontaurus/photos/Dia_00326.jpg`.
 
 ## How sure the matches are

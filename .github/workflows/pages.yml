@@ -1,4 +1,4 @@
-# Publishes the photos, their overview and the thesis at https://mdoering.github.io/data-pontaurus/
+# Publishes the map of the sites, the photos and the thesis at https://mdoering.github.io/data-pontaurus/
 name: Website
 
 on:
