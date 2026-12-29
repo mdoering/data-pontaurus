@@ -33,8 +33,8 @@ In the lists this means:
 - **presence:** species that only the database has are dropped, except *Allium tauricola*, which table 4-7 counts.
 - **merges:** as the thesis merges. Three combinations it does not have follow from its pairs: `+/+/+` is `1m`, `1/1/1` is `2a`, `+/1/1m` is `1`.
 - **cover, headers:** the value of the thesis.
-- **specimens:** the name of the record. The name of the specimen stays in the package as an identification that is not accepted. If a label shows that
-  Scholz or Parolly identified the specimen, their name should win: set `specimen`.
+- **specimens:** the name of the record. The name of the specimen, as checked by Scholz or Parolly, stays in the package as an identification that is
+  not accepted. To let it win, set `specimen`.
 
 ## How the names were paired
 

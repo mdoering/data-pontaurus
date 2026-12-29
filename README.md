@@ -100,7 +100,7 @@ thesis prints elsewhere:
 
 A full set is in the herbarium of the Botanic Garden and Botanical Museum Berlin (B). Duplicates are at Istanbul University
 (ISTE) and in the private herbaria of G. Parolly and H. Kürschner. Hildemar Scholz checked the grasses, Gerald Parolly
-some other critical taxa. The package names a verifier for the grasses only, because the database does not tell which others were checked.
+the other specimens.
 
 ## Licence
 

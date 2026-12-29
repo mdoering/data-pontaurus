@@ -18,8 +18,8 @@ METADATA = {
     "keywords": ["vegetation", "phytosociology", "relevé", "Braun-Blanquet", "alpine", "Taurus Mountains", "Türkiye", "herbarium", "Survey", "Specimen"],
     "methods": [
         "Relevés were made with the Braun-Blanquet method and an extended cover-abundance scale between June and August 1999. The protocol table has the details.",
-        "Specimens were identified in Berlin, mainly with the Flora of Turkey. Hildemar Scholz checked the grasses, and Gerald Parolly some other critical taxa; "
-        "which ones he checked is not recorded.",
+        "Specimens were identified in Berlin, mainly with the Flora of Turkey. Hildemar Scholz checked the grasses, and Gerald Parolly the "
+        "other specimens.",
         "In 2026 the project database and the printed vegetation tables were merged by plot and taxon. Where they differ, the thesis was followed in most cases. "
         "Names not accepted are kept as further identifications.",
     ],

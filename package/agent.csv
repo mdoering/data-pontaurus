@@ -1,5 +1,5 @@
 agent_pk,agentType,preferredAgentName,agentRemarks
 AG-DOERING,person,Markus Döring,Relevés M; collector of all specimens; author of the thesis
-AG-PAROLLY,person,Gerald Parolly,Relevés G; confirmed critical taxa
-AG-SCHOLZ,person,Hildemar Scholz,Confirmed the grasses (Poaceae)
+AG-PAROLLY,person,Gerald Parolly,Relevés G; checked the specimens other than grasses
+AG-SCHOLZ,person,Hildemar Scholz,Checked the grasses (Poaceae)
 AG-TOLIMIR,person,Darko Tolimir,Relevés D

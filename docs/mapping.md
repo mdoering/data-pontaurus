@@ -12,7 +12,7 @@ The mapping itself is [`sql/04_dwcdp.sql`](../sql/04_dwcdp.sql), one view per ta
 | `material` | a herbarium specimen | `specimen` |
 | `identification` | a name for an occurrence or specimen | `taxon`; vegetation tables, Appendix A |
 | `identification-taxon` | the taxon behind a "cf.", "aff." or "or" | `taxon` |
-| `identification-agent-role` | who checked the identification of a specimen: Scholz, for the grasses | `specimen.confirmed_by` |
+| `identification-agent-role` | who checked the identification of a specimen: Scholz the grasses, Parolly the others | `specimen.confirmed_by` |
 | `event-assertion` | aspect, inclination, cover of vegetation, stones and boulders, bedrock, community, variant | `locality`, `soil`; table headers |
 | `occurrence-assertion` | life form, chorotype and diagnostic value of the species | `taxon`, `lifeform`, `chorotype`; Appendix A |
 | `agent`, `protocol`, `bibliographic-resource`, `event-reference` | people, methods, the thesis and the relevés it prints | thesis, chapter 3 |
@@ -28,8 +28,9 @@ The mapping itself is [`sql/04_dwcdp.sql`](../sql/04_dwcdp.sql), one view per ta
   differs, are identifications with `isAcceptedIdentification` = `false`.
 - **Uncertain names:** `scientificName` holds what is certain, for example the genus for "Allium cf. scorodoprasum". The full text is in
   `verbatimIdentification`, the qualifier in `taxonFormula`, and the named taxon in `identification-taxon`.
-- **Verifiers:** `specimen.confirmed_by` is filled for every specimen, with Scholz for all grasses and Parolly for all others, even the unidentified ones. Only
-  Scholz is used, as the thesis says he checked all grasses. Left out are 718 and 718x72, noted as not identified by him, and 1322.
+- **Verifiers** are from `specimen.confirmed_by`: Scholz for the grasses, Parolly for all others. They stand for the name the specimen has in the
+  database, also where the accepted name is another one. Left out are the 30 unidentified specimens, 718 and 718x72, noted as not identified by
+  Scholz, and 1322 (*Stylidium*). The printed labels come from the same database, so they are no further evidence.
 - ***Stylidium pilosum*** is published as "Poaceae", with the printed name in `verbatimIdentification`.
 - **Specimens without a determination** get `scientificName` = `Tracheophyta`.
 - **Life form, chorotype and diagnostic value** are properties of the species. DwC-DP 1.0 has no assertions for taxa, so they are repeated for each

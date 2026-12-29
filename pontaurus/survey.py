@@ -9,11 +9,11 @@ from pontaurus.pdf import ROOT
 
 AGENTS = [("AG-DOERING", "Markus Döring", "M", "Relevés M; collector of all specimens; author of the thesis"),
           ("AG-TOLIMIR", "Darko Tolimir", "D", "Relevés D"),
-          ("AG-PAROLLY", "Gerald Parolly", "G", "Relevés G; confirmed critical taxa"),
-          ("AG-SCHOLZ", "Hildemar Scholz", None, "Confirmed the grasses (Poaceae)")]
-# The database names a confirmer for every specimen: Scholz for all grasses, Parolly for all others, even the unidentified ones.
-# Only the first agrees with the thesis (chapter 3.2: all grasses, and "further, critical taxa" by Parolly).
-CONFIRMED = {"H.Scholz": "AG-SCHOLZ"}
+          ("AG-PAROLLY", "Gerald Parolly", "G", "Relevés G; checked the specimens other than grasses"),
+          ("AG-SCHOLZ", "Hildemar Scholz", None, "Checked the grasses (Poaceae)")]
+# The database names a confirmer for every specimen: Scholz for the grasses, Parolly for all others. M. Döring confirmed in 2026 that
+# Parolly did check them. The thesis (chapter 3.2) only says "further, critical taxa".
+CONFIRMED = {"H.Scholz": "AG-SCHOLZ", "Parolly": "AG-PAROLLY"}
 NOT_CONFIRMED = {"718", "718x72", "1322"}  # "von scholz nicht bestimmt !", and Stylidium
 SURVEYOR = {prefix: a for a, _, prefix, _ in AGENTS if prefix}
 MASSIF = {"Akdag": "Akdağ (Lycia)", "Aladaglari": "Aladağları", "Bakirli": "Bakırlı Dağ", "Bolkar": "Bolkar Dağları",
@@ -295,6 +295,13 @@ def taxa(con, used):
 
 # ---------------------------------------------------------------- all of it
 
+def verifier(number, name, confirmed_by):
+    """Who checked the name of a specimen. The unidentified ones have a confirmer in the database too, but no name to check."""
+    if number in NOT_CONFIRMED or name.startswith("noch unbestimmt"):
+        return None
+    return CONFIRMED.get(confirmed_by)
+
+
 def slug(name):
     return re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
 
@@ -330,7 +337,7 @@ def build(con):
                                source=g["source"], observations=ids, db_covers=covers if covers and covers != g["cover"] else None))
         former += [dict(occurrence_id=oid, name=n, source=s) for n, s in g["others"].items()]
         specimen += [dict(field_number=s["field_number"], specimen_id=s["specimen_id"], occurrence_id=oid, name=s["name"],
-                          confirmed_by=None if s["field_number"] in NOT_CONFIRMED else CONFIRMED.get(s["confirmed_by"])) for s in own]
+                          confirmed_by=verifier(s["field_number"], s["name"], s["confirmed_by"])) for s in own]
         compared += [dict(occurrence_id=oid, field_number=f)
                      for f in sorted({cited[i][0] for i in ids if i in cited and not cited[i][1]})]
 
