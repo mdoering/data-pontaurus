@@ -112,8 +112,9 @@ SELECT occurrence_id AS occurrence_pk, occurrence_id AS "occurrenceID", o.event_
     CASE WHEN db_covers IS NOT NULL THEN 'Value in the project database: ' || replace(db_covers, '/', ' and ') || '.' END), '') AS "occurrenceRemarks"
 FROM survey.occurrence o JOIN survey.event e USING (event_id);
 
+-- materialEntityID is the identifier the specimen already has on GBIF
 CREATE VIEW material AS
-SELECT 'SP-' || field_number AS "materialEntity_pk", o.event_id AS "collectionEvent_fk", occurrence_id AS "evidenceForOccurrence_fk",
+SELECT 'SP-' || field_number AS "materialEntity_pk", 'urn:catalog:BGBM:Pontaurus:' || field_number AS "materialEntityID", o.event_id AS "collectionEvent_fk", occurrence_id AS "evidenceForOccurrence_fk",
   'preserved' AS "materialEntityCategory", 'herbarium specimen' AS "materialEntityType",
   'BGBM' AS "institutionCode", 'Pontaurus' AS "collectionCode", field_number AS "catalogNumber", field_number AS "collectorNumber",
   'AG-DOERING' AS "collectedBy_fk", 'dried' AS preparations

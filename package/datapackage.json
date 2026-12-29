@@ -38,7 +38,7 @@
     "Survey",
     "Specimen"
   ],
-  "created": "2026-12-29T12:02:17+00:00",
+  "created": "2026-12-29T14:03:31+00:00",
   "resources": [
     {
       "name": "event",
@@ -1124,6 +1124,17 @@
             }
           },
           {
+            "name": "materialEntityID",
+            "title": "Material Entity ID",
+            "description": "An identifier for a dwc:MaterialEntity.",
+            "notes": "The value in this field MUST be preserved in aggregation. Recommended best practice is to use a globally unique identifier.",
+            "examples": "`06809dc5-f143-459a-be1a-6f03e63fc083`",
+            "type": "string",
+            "format": "default",
+            "namespace": "dwc",
+            "dcterms:isVersionOf": "http://rs.tdwg.org/dwc/terms/materialEntityID"
+          },
+          {
             "name": "collectionEvent_fk",
             "title": "Collection Event (Foreign Key)",
             "description": "An identifier for a dwc:Event during which a dwc:MaterialEntity was collected.",
@@ -1247,6 +1258,7 @@
           }
         ],
         "primaryKey": "materialEntity_pk",
+        "weakPrimaryKey": "materialEntityID",
         "foreignKeys": [
           {
             "fields": "collectionEvent_fk",

@@ -51,13 +51,18 @@ The mapping itself is [`sql/04_dwcdp.sql`](../sql/04_dwcdp.sql), one view per ta
 | | Form | Example |
 |---|---|---|
 | Event | `PonTaurus:<number>` | `PonTaurus:M90` |
+| Specimen (`materialEntityID`) | `urn:catalog:BGBM:Pontaurus:<field number>` | `urn:catalog:BGBM:Pontaurus:218` |
 | Occurrence with a specimen | `urn:catalog:BGBM:Pontaurus:<field number>` | `urn:catalog:BGBM:Pontaurus:218` |
 | Occurrence without | `PonTaurus:<relevé>:<database id>` | `PonTaurus:D1:4603` |
 | Occurrence only in the thesis | `PonTaurus:<relevé>:<name>` | `PonTaurus:G313:kobresia-humilis` |
 
-Today's GBIF records have no `occurrenceID`. They are known by institution, collection and catalogue number, where the catalogue number is
-the field number. `gbif-id-mapping.csv`, written with the package, gives the new occurrence for each. About 100 specimens share an
-occurrence, because two or three specimens of one species come from the same relevé.
+Today's GBIF records have no `occurrenceID`. They have institution, collection and catalogue number, where the catalogue number is the field
+number, and the same three as one identifier (`dcterms:identifier`), such as `urn:catalog:BGBM:Pontaurus:218`. All 1,534 specimens keep that
+identifier as `materialEntityID`. `materialEntity_pk` (`SP-218`) only links the tables.
+
+An occurrence with a specimen has the identifier of its specimen as `occurrenceID`, so the two are the same text for different things. 101
+specimens share 49 occurrences, because two or three specimens of one species come from the same relevé; the occurrence then has the number of
+the first. `gbif-id-mapping.csv`, written with the package, gives the specimen and the occurrence for each of today's records.
 
 ## Left out
 

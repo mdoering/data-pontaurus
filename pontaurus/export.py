@@ -78,13 +78,13 @@ def main(args):
 
 
 def write_mapping(con, folder):
-    """Which new occurrence each of today's GBIF records becomes; next to the package, not in it."""
+    """Which specimen and occurrence each of today's GBIF records becomes; next to the package, not in it."""
     target = folder.parent / "docs" / "gbif-id-mapping.csv"
     target.parent.mkdir(exist_ok=True)
     with target.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["old_institutionCode", "old_collectionCode", "old_catalogNumber", "new_occurrenceID", "shares_occurrence"])
-        w.writerows(con.execute("""SELECT 'BGBM', 'Pontaurus', field_number, occurrence_id,
+        w.writerow(["old_institutionCode", "old_collectionCode", "old_catalogNumber", "new_materialEntityID", "new_occurrenceID", "shares_occurrence"])
+        w.writerows(con.execute("""SELECT 'BGBM', 'Pontaurus', field_number, 'urn:catalog:BGBM:Pontaurus:' || field_number, occurrence_id,
             CASE WHEN count(*) OVER (PARTITION BY occurrence_id) > 1 THEN 'yes' ELSE '' END FROM survey.specimen ORDER BY specimen_id"""))
 
 
