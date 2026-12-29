@@ -15,8 +15,6 @@ sources, the scripts that merge them in Postgres, and the resulting data package
 ## Status
 
 - The differences between database and thesis are decided ([`review/`](review/README.md)), and `package/` is built from them.
-- Open: *Stylidium pilosum* (M120, M122; specimens 1322 and 1322x122) cannot be right, as it is an Australian genus. The database notes
-  "evtl = Trisetum ?", and the field book calls 1322 a long-haired *Koeleria*. It is published as "Poaceae" until someone checks the specimen.
 - Not published yet.
 - GBIF currently has the specimens only: [doi:10.15468/igasai](https://doi.org/10.15468/igasai). The package is meant to
   replace that dataset. [`docs/gbif-id-mapping.csv`](docs/gbif-id-mapping.csv) lists what each of today's records becomes.
@@ -92,6 +90,9 @@ thesis prints elsewhere:
   `survey.unpublished`. Specimens collected with them are published, with a remark.
 - **Bryophytes and lichens** were not recorded.
 - **Names** follow the sources. They were not updated to a current checklist.
+- ***Stylidium pilosum*** (M120, M122; specimens 1322 and 1322x122) is a wrong name for a grass, as *Stylidium* is an Australian genus. It is
+  published as "Poaceae". The database notes "evtl = Trisetum ?", and the field book calls 1322 a long-haired *Koeleria*. The specimen was not
+  checked again.
 - **Not included:** constancy table, life form and chorotype spectra, and dendrograms of the thesis. They are derived from the
   relevés or come from other publications.
 
