@@ -10,6 +10,8 @@ The mapping itself is [`sql/04_dwcdp.sql`](../sql/04_dwcdp.sql), one view per ta
 | `survey-target`, `-descriptor`, `survey-survey-target` | the one target: all vascular plants | thesis, chapter 3.1 |
 | `occurrence` | a taxon in a relevé, or a specimen from elsewhere | `observation`; vegetation tables |
 | `material` | a herbarium specimen | `specimen` |
+| `material-identifier` | the address of a specimen in the online herbarium of Berlin | `db/bgbm-sheets.csv` |
+| `media`, `material-media` | an image of a herbarium sheet, linked and not copied | `db/bgbm-sheets.csv` |
 | `identification` | a name for an occurrence or specimen | `taxon`; vegetation tables, Appendix A |
 | `identification-taxon` | the taxon behind a "cf.", "aff." or "or" | `taxon` |
 | `identification-agent-role` | who checked the identification of a specimen: Scholz the grasses, Parolly the others | `specimen.confirmed_by` |
@@ -24,6 +26,10 @@ The mapping itself is [`sql/04_dwcdp.sql`](../sql/04_dwcdp.sql), one view per ta
   database stay in `occurrenceRemarks` where they differ.
 - **Specimens** are evidence only for the occurrence in the relevé they come from. About 1,100 records cite a specimen from another
   relevé, which was used to name the plant. That is in `identificationRemarks`.
+- **Sheets in Berlin:** the online herbarium has records of the 1999 trip under all three collectors, each with their own numbers. A sheet counts as one
+  of these specimens only if its label says "Herbarium Markus Döring" and number, name and date agree. That is so for 63. Three more (35, 342, 1058) agree in
+  number and name but have no image to check, and are not linked. The barcode is in `otherCatalogNumbers`. `berlin_name` in the list is the name
+  Berlin uses; it is not in the package.
 - **Several names:** one identification per occurrence is accepted. The other names in the sources, and the determination of a specimen where it
   differs, are identifications with `isAcceptedIdentification` = `false`.
 - **Uncertain names:** `scientificName` holds what is certain, for example the genus for "Allium cf. scorodoprasum". The full text is in

@@ -10,7 +10,8 @@ METADATA = {
         "Vegetation survey of dwarf-shrub, grassland and thorn-cushion communities in the subalpine and alpine belts of the Taurus Mountains in southern Türkiye, "
         "made in summer 1999 by Markus Döring, Darko Tolimir and Gerald Parolly. The dataset holds {releves} Braun-Blanquet relevés with {records} species records and "
         "their cover-abundance values, the site data of the plots, the plant communities they were assigned to, and {specimens} herbarium specimens, "
-        "linked to the relevé they were collected in. {places} further places have specimens only.",
+        "linked to the relevé they were collected in. {places} further places have specimens only. {sheets} specimens link to images of their sheets in "
+        "the herbarium of the Botanic Garden and Botanical Museum Berlin; these images have their own licence.",
         "The data were merged in 2026 from the project database and from the vegetation tables of Döring's diploma thesis (2001). Where the two differ, the "
         "record says so. This version replaces an earlier one that had the specimens only.",
         "Known limits: coordinates mark the mountain area and not the plot; {undated} relevés have no exact date; bryophytes and lichens were not recorded.",
@@ -39,6 +40,7 @@ def document(con):
         "SELECT count(*) FILTER (WHERE is_releve), count(*) FILTER (WHERE NOT is_releve), count(*) FILTER (WHERE is_releve AND date_source IN ('mountain', 'year')) FROM survey.event")))
     count["records"], = one("SELECT count(*) FROM survey.occurrence WHERE source <> 'specimen'")
     count["specimens"], = one("SELECT count(*) FROM survey.specimen")
+    count["sheets"], = one("SELECT count(*) FROM survey.sheet")
     METADATA["abstract"] = [a.format(**{k: f"{v:,}" for k, v in count.items()}) for a in METADATA["abstract"]]
     west, east, north, south, first, last = one("SELECT min(lon), max(lon), max(lat), min(lat), min(date_start), max(date_end) FROM survey.event")
     para = lambda ps: "".join(f"<para>{escape(p)}</para>" for p in ps)

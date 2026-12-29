@@ -77,6 +77,16 @@ CREATE TABLE compared_specimen (       -- specimens from elsewhere that a record
   PRIMARY KEY (occurrence_id, field_number)
 );
 
+CREATE TABLE sheet (                   -- specimens found in the online herbarium of Berlin, from db/bgbm-sheets.csv
+  field_number  text PRIMARY KEY REFERENCES specimen,
+  barcode       text NOT NULL UNIQUE,
+  berlin_number text,                  -- the collector's number as entered in Berlin
+  berlin_name   text NOT NULL,
+  gbif_key      bigint NOT NULL UNIQUE,
+  url           text NOT NULL UNIQUE,
+  images        text[] NOT NULL
+);
+
 CREATE TABLE unpublished (             -- source records left out, and why
   source text NOT NULL, id text NOT NULL, plot text, value text, reason text NOT NULL,
   PRIMARY KEY (source, id)

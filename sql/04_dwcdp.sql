@@ -116,9 +116,24 @@ FROM survey.occurrence o JOIN survey.event e USING (event_id);
 CREATE VIEW material AS
 SELECT 'SP-' || field_number AS "materialEntity_pk", 'urn:catalog:BGBM:Pontaurus:' || field_number AS "materialEntityID", o.event_id AS "collectionEvent_fk", occurrence_id AS "evidenceForOccurrence_fk",
   'preserved' AS "materialEntityCategory", 'herbarium specimen' AS "materialEntityType",
-  'BGBM' AS "institutionCode", 'Pontaurus' AS "collectionCode", field_number AS "catalogNumber", field_number AS "collectorNumber",
+  'BGBM' AS "institutionCode", 'Pontaurus' AS "collectionCode", field_number AS "catalogNumber", sheet.barcode AS "otherCatalogNumbers", field_number AS "collectorNumber",
   'AG-DOERING' AS "collectedBy_fk", 'dried' AS preparations
-FROM specimen JOIN survey.occurrence o USING (occurrence_id);
+FROM specimen JOIN survey.occurrence o USING (occurrence_id) LEFT JOIN sheet USING (field_number);
+
+-- The same specimens in the online herbarium of Berlin; the address is also their occurrenceID in that dataset on GBIF.
+CREATE VIEW material_identifier AS
+SELECT 'SP-' || field_number AS "materialEntity_fk", url AS identifier, 'CETAF stable identifier' AS "identifierType" FROM sheet;
+
+CREATE VIEW media AS
+SELECT 'IMG-' || replace(barcode, ' ', '') || '-' || n AS media_pk, image AS "mediaID", 'StillImage' AS "mediaType",
+  'Herbarium sheet ' || barcode || CASE WHEN cardinality(images) > 1 THEN ', image ' || n || ' of ' || cardinality(images) ELSE '' END AS title,
+  image AS "accessURI", 'image/jpeg' AS format, url AS "furtherInformationURL",
+  'Botanic Garden and Botanical Museum Berlin' AS owner, 'https://creativecommons.org/licenses/by-nc-sa/4.0/' AS license,
+  'The Botanic Garden and Botanical Museum Berlin states CC BY-NC-SA 4.0 in its image manifests and CC BY-SA 3.0 on GBIF. The stricter licence is given here.' AS comments
+FROM sheet, unnest(images) WITH ORDINALITY i(image, n);
+
+CREATE VIEW material_media AS
+SELECT m.media_pk AS media_fk, 'SP-' || field_number AS "materialEntity_fk" FROM sheet JOIN dwcdp.media m ON m."furtherInformationURL" = sheet.url;
 
 -- One accepted name per occurrence; other names of the sources and of the specimens are kept as not accepted.
 CREATE VIEW names AS

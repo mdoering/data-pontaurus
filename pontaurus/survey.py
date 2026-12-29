@@ -1,4 +1,5 @@
 """Merge database and thesis into the schema `survey`, using the decisions in review/."""
+import csv
 import re
 from collections import defaultdict
 
@@ -302,6 +303,12 @@ def verifier(number, name, confirmed_by):
     return CONFIRMED.get(confirmed_by)
 
 
+def sheets():
+    """The specimens found with images in the online herbarium of Berlin."""
+    with (ROOT / "db/bgbm-sheets.csv").open(encoding="utf-8", newline="") as f:
+        return [{**r, "gbif_key": int(r["gbif_key"]), "images": r["images"].split(" | ")} for r in csv.DictReader(f)]
+
+
 def slug(name):
     return re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
 
@@ -352,6 +359,7 @@ def build(con):
     insert(con, "former_name", former)
     insert(con, "specimen", specimen)
     insert(con, "compared_specimen", compared)
+    insert(con, "sheet", sheets())
     empty = rows(con, """SELECT locality_abrev number, locality FROM legacy.locality
                          WHERE locality_abrev NOT IN (SELECT number FROM survey.event)""")
     records.unpublished += [("locality", r["number"], r["number"], places.repair(r["locality"]), "no species records and no specimens")
@@ -362,7 +370,7 @@ def build(con):
 def main():
     with connect() as con:
         build(con)
-        for t in ("event", "occurrence", "former_name", "specimen", "compared_specimen", "taxon", "unpublished"):
+        for t in ("event", "occurrence", "former_name", "specimen", "compared_specimen", "sheet", "taxon", "unpublished"):
             print(f"survey.{t:18}", con.execute(f"SELECT count(*) FROM survey.{t}").fetchone()[0])
 
 
